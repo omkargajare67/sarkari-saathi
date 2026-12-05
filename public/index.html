@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sarkari Saathi — Civic Document Intelligence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="bg-glow" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">स</div>
+          <div>
+            <h1 class="brand-title">Sarkari Saathi</h1>
+            <p class="brand-subtitle">Pune &amp; Maharashtra Civic Document Intelligence</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <div id="healthPill" class="health-pill health-loading">
+            <span class="dot"></span>
+            <span id="healthText">Checking backend...</span>
+          </div>
+          <button id="historyToggleBtn" class="btn btn-glass" type="button">
+            Saved (<span id="savedCount">0</span>)
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero-strip">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <span class="hero-kicker">AI + Verified Official Government Rules</span>
+          <h2 class="hero-heading">Turn confusing civic notices into a clear action plan.</h2>
+          <p class="hero-sub">
+            Upload a PMC Property Tax bill, MSEDCL electricity notice, or Maharashtra Traffic e-Challan. Get plain-language guidance, verified portals, voice narration, and calendar reminders.
+          </p>
+        </div>
+        <div class="hero-steps">
+          <div class="hero-step-card">
+            <span class="hero-step-num">1</span>
+            <div>
+              <strong>Upload Bill</strong>
+              <span>Image or PDF</span>
+            </div>
+          </div>
+          <div class="hero-step-card">
+            <span class="hero-step-num">2</span>
+            <div>
+              <strong>AI + Official KB</strong>
+              <span>EN / मराठी / हिन्दी</span>
+            </div>
+          </div>
+          <div class="hero-step-card">
+            <span class="hero-step-num">3</span>
+            <div>
+              <strong>Act &amp; Track</strong>
+              <span>Voice, Tasks &amp; Calendar</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main class="container main-grid">
+      <section class="card upload-card">
+        <div class="upload-header">
+          <div>
+            <h2>Upload Government Bill or Notice</h2>
+            <p class="muted">
+              Processed strictly in memory — zero personal documents are stored on the server.
+            </p>
+          </div>
+          <div id="supportedBadges" class="supported-badges"></div>
+        </div>
+
+        <form id="analyzeForm" class="upload-form">
+          <div class="upload-workspace">
+            <div class="upload-left">
+              <label id="dropZone" class="drop-zone" for="fileInput">
+                <input
+                  id="fileInput"
+                  name="file"
+                  type="file"
+                  accept=".jpg,.jpeg,.png,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf"
+                  hidden
+                />
+                <div class="drop-icon-wrap" aria-hidden="true">📄</div>
+                <div class="drop-title">Drop your document here, or click to browse</div>
+                <div class="drop-hint">Supports JPEG, PNG, WEBP, or PDF · Max 10 MB</div>
+              </label>
+
+              <div id="filePreviewBar" class="file-preview hidden">
+                <img id="imagePreview" class="preview-thumb hidden" alt="Document preview" />
+                <div id="pdfBadge" class="pdf-badge hidden">PDF</div>
+                <div class="file-meta">
+                  <div id="fileName" class="file-name"></div>
+                  <div id="fileSize" class="file-size muted"></div>
+                </div>
+                <button id="clearFileBtn" class="btn btn-ghost btn-sm" type="button">Remove</button>
+              </div>
+            </div>
+
+            <div class="upload-right">
+              <div class="field-group">
+                <label for="languageSelect" class="field-label">Response &amp; Voice Language</label>
+                <select id="languageSelect" name="language" class="select-input">
+                  <option value="english">English</option>
+                  <option value="marathi">मराठी (Marathi)</option>
+                  <option value="hindi">हिन्दी (Hindi)</option>
+                </select>
+              </div>
+
+              <button id="analyzeBtn" class="btn btn-primary btn-lg" type="submit" disabled>
+                Analyze Document
+              </button>
+
+              <div class="trust-note">
+                <span>🔒</span>
+                <span>Never invents deadlines or official URLs. Verifies against Pune/Maharashtra portals.</span>
+              </div>
+            </div>
+          </div>
+        </form>
+
+        <div id="loadingBox" class="loading-box hidden" role="status">
+          <div class="spinner"></div>
+          <div class="loading-content">
+            <div class="row-between">
+              <strong>Analyzing document with Gemini AI...</strong>
+              <span id="elapsedTimer" class="meta-badge">0s</span>
+            </div>
+            <div class="stepper" id="analysisStepper">
+              <span class="step-pill active" data-step="1">1. Verifying signature</span>
+              <span class="step-pill" data-step="2">2. Grounding rules</span>
+              <span class="step-pill" data-step="3">3. Extracting fields</span>
+              <span class="step-pill" data-step="4">4. Building action card</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="errorBox" class="alert alert-error hidden" role="alert"></div>
+      </section>
+
+      <aside id="historyDrawer" class="card history-card hidden">
+        <div class="section-head row-between">
+          <h3>Saved Analyses (Local Browser)</h3>
+          <button id="clearHistoryBtn" class="btn btn-ghost btn-sm" type="button">Clear All</button>
+        </div>
+        <div id="historyList" class="history-list"></div>
+      </aside>
+
+      <section id="resultsSection" class="results-stack hidden">
+        <article class="card summary-card">
+          <div class="row-between wrap-gap">
+            <div>
+              <div class="badges-row">
+                <span id="statusBadge" class="status-badge"></span>
+                <span id="categoryBadge" class="meta-badge"></span>
+                <span id="confidenceBadge" class="meta-badge"></span>
+              </div>
+              <h2 id="resultTitle" class="result-title"></h2>
+              <p id="resultAuthority" class="muted"></p>
+            </div>
+            <div class="voice-controls">
+              <button id="voicePlayBtn" class="btn btn-secondary btn-sm" type="button">
+                🔊 Listen
+              </button>
+              <button id="voicePauseBtn" class="btn btn-ghost btn-sm hidden" type="button">
+                Pause
+              </button>
+              <select id="voiceRateSelect" class="select-input select-sm" title="Speech speed">
+                <option value="0.9">0.9x</option>
+                <option value="1" selected>1.0x</option>
+                <option value="1.15">1.15x</option>
+                <option value="1.3">1.3x</option>
+              </select>
+              <button id="resetBtn" class="btn btn-ghost btn-sm" type="button">Analyze Another</button>
+            </div>
+          </div>
+
+          <div id="voiceStatus" class="voice-status hidden" aria-live="polite"></div>
+
+          <p id="resultSummary" class="result-summary"></p>
+
+          <div id="retakeBox" class="alert alert-warn hidden">
+            <strong>Please upload a clearer document:</strong>
+            <span id="retakeText"></span>
+          </div>
+
+          <div id="warningsBox" class="warnings-list hidden"></div>
+
+          <div id="extractedSection" class="sub-section hidden">
+            <h3>Extracted Details <span class="muted small-inline">(click any card to copy)</span></h3>
+            <div id="extractedGrid" class="extracted-grid"></div>
+          </div>
+        </article>
+
+        <div id="actionableGrid" class="two-col-grid hidden">
+          <article class="card">
+            <div class="row-between">
+              <h3>Official Deadline</h3>
+              <span class="meta-badge">🔒 Read-only</span>
+            </div>
+            <div id="officialDeadlineBox" class="deadline-box"></div>
+
+            <div id="consequenceBox" class="alert alert-warn hidden">
+              <strong>Consequence if ignored:</strong>
+              <span id="consequenceText"></span>
+            </div>
+
+            <div class="sub-section">
+              <div class="row-between">
+                <h3>Required Documents</h3>
+                <span id="checklistProgressBadge" class="progress-pill">0 of 0 ready</span>
+              </div>
+              <div class="progress-track">
+                <div id="checklistProgressBar" class="progress-fill"></div>
+              </div>
+              <div id="checklistItems" class="checklist-items"></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="row-between wrap-gap">
+              <h3>Your Action Plan &amp; Personal Tasks</h3>
+              <button id="exportCalendarBtn" class="btn btn-secondary btn-sm" type="button">
+                Update Calendar Events
+              </button>
+            </div>
+            <div class="filter-bar" id="taskFilterBar">
+              <button type="button" class="chip-btn active" data-filter="all">All</button>
+              <button type="button" class="chip-btn" data-filter="pending">Pending</button>
+              <button type="button" class="chip-btn" data-filter="completed">Completed</button>
+            </div>
+            <p class="muted small-note">
+              Set personal due dates/times and reminders below. Official deadlines stay separate.
+            </p>
+
+            <div id="personalTasksList" class="tasks-list"></div>
+
+            <form id="addTaskForm" class="add-task-form">
+              <input
+                id="newTaskTitle"
+                type="text"
+                class="text-input"
+                placeholder="Add a custom task (e.g., Visit PMC Ward Office)"
+                required
+              />
+              <button class="btn btn-ghost btn-sm" type="submit">+ Add Task</button>
+            </form>
+          </article>
+        </div>
+
+        <article id="calendarCard" class="card hidden">
+          <div class="section-head">
+            <h3>Calendar Export (Asia/Kolkata)</h3>
+            <p class="muted small-note">
+              Events are not saved automatically. Open Google Calendar or download the <code>.ics</code> file to save each event.
+            </p>
+          </div>
+          <div id="calendarEventsList" class="calendar-grid"></div>
+        </article>
+
+        <article id="sourcesCard" class="card hidden">
+          <h3>Verified Official Government Sources</h3>
+          <ul id="sourcesList" class="sources-list"></ul>
+        </article>
+      </section>
+    </main>
+
+    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

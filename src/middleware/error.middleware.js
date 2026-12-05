@@ -21,5 +21,18 @@ export function errorHandler(err, _req, res, _next) {
         ? err.message
         : "Internal server error.";
 
-  return sendError(res, message, statusCode);
+  const payload = {
+    success: false,
+    error: message,
+  };
+
+  if (err?.errorCategory) {
+    payload.errorCategory = err.errorCategory;
+  }
+
+  if (err?.safeDetails && typeof err.safeDetails === "object") {
+    payload.details = err.safeDetails;
+  }
+
+  return res.status(statusCode).json(payload);
 }

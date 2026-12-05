@@ -3,8 +3,15 @@ import {
   AnalyzeResponseSchema,
   GeminiAnalysisOutputSchema,
 } from "../schemas/analyze.schema.js";
+import { buildCalendarExports } from "../utils/calendar.js";
+import {
+  buildDocumentChecklist,
+  computeChecklistProgress,
+} from "../utils/checklist.js";
+import { buildStarterPersonalTasks } from "../utils/tasks.js";
 import { analyzeDocumentWithGemini } from "./gemini.service.js";
 import { loadKnowledgeBase } from "./knowledge.service.js";
+import { extractTextWithVision } from "./visionOcr.service.js";
 
 /**
  * Builds a compact knowledge-base payload preserving verified procedures,
@@ -28,6 +35,34 @@ export function buildKnowledgeContext(categories) {
   }));
 }
 
+function buildOfficialDeadline(actionPlan, overallConfidence) {
+  const rawDeadline = actionPlan?.deadline ?? null;
+  const rawDate = rawDeadline?.date ?? null;
+  const isIsoDate =
+    typeof rawDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(rawDate);
+
+  if (!rawDeadline || !isIsoDate || rawDeadline.source === "uncertain") {
+    return {
+      date: null,
+      isKnown: false,
+      displayText:
+        rawDeadline?.displayText || "Unknown — no official deadline found",
+      source: "unknown",
+      confidence: rawDeadline ? Math.min(overallConfidence, 0.5) : 0,
+      editableByUser: false,
+    };
+  }
+
+  return {
+    date: rawDate,
+    isKnown: true,
+    displayText: rawDeadline.displayText || rawDate,
+    source: rawDeadline.source,
+    confidence: overallConfidence,
+    editableByUser: false,
+  };
+}
+
 export async function analyzeUploadedDocument({
   buffer,
   mimeType,
@@ -35,6 +70,7 @@ export async function analyzeUploadedDocument({
   requestId,
   geminiAnalyzer = analyzeDocumentWithGemini,
   knowledgeLoader = loadKnowledgeBase,
+  ocrExtractor = extractTextWithVision,
 }) {
   const normalizedLanguage = AnalyzeLanguageSchema.parse(language);
   const kb = knowledgeLoader();
@@ -47,7 +83,7 @@ export async function analyzeUploadedDocument({
 
   const knowledgeContext = buildKnowledgeContext(kb.categories);
 
-  const rawModelResult = await geminiAnalyzer({
+  let rawModelResult = await geminiAnalyzer({
     buffer,
     mimeType,
     language: normalizedLanguage,
@@ -55,11 +91,36 @@ export async function analyzeUploadedDocument({
     requestId,
   });
 
-  const parsedModel = GeminiAnalysisOutputSchema.safeParse(rawModelResult);
+  let parsedModel = GeminiAnalysisOutputSchema.safeParse(rawModelResult);
   if (!parsedModel.success) {
     const err = new Error("Gemini analysis output failed schema validation.");
     err.statusCode = 422;
+    err.errorCategory = "invalid_model_output";
     throw err;
+  }
+
+  let usedOcrFallback = false;
+  if (
+    parsedModel.data.status === "unreadable" &&
+    mimeType !== "application/pdf" &&
+    typeof ocrExtractor === "function"
+  ) {
+    const ocrResult = await ocrExtractor({ buffer, mimeType });
+    if (ocrResult?.ok && !ocrResult.isEmpty && ocrResult.text.trim().length >= 20) {
+      rawModelResult = await geminiAnalyzer({
+        buffer,
+        mimeType,
+        language: normalizedLanguage,
+        knowledgeContext,
+        ocrText: ocrResult.text,
+        requestId,
+      });
+      const fallbackParsed = GeminiAnalysisOutputSchema.safeParse(rawModelResult);
+      if (fallbackParsed.success) {
+        parsedModel = fallbackParsed;
+        usedOcrFallback = true;
+      }
+    }
   }
 
   const output = parsedModel.data;
@@ -74,8 +135,30 @@ export async function analyzeUploadedDocument({
   if (isSupportedMatch && !matchedCategory) {
     const err = new Error("Gemini returned an unrecognized document category.");
     err.statusCode = 422;
+    err.errorCategory = "invalid_model_output";
     throw err;
   }
+
+  const groundedActionPlan = matchedCategory ? output.actionPlan : null;
+  const officialDeadline = buildOfficialDeadline(
+    groundedActionPlan,
+    output.confidence
+  );
+  const personalTasks = groundedActionPlan
+    ? buildStarterPersonalTasks(groundedActionPlan.steps)
+    : [];
+  const checklistItems = groundedActionPlan
+    ? buildDocumentChecklist(groundedActionPlan.requiredDocuments)
+    : [];
+  const checklist = {
+    items: checklistItems,
+    progress: computeChecklistProgress(checklistItems),
+  };
+  const calendarExports = buildCalendarExports({
+    documentTitle: output.title,
+    officialDeadline,
+    personalTasks,
+  });
 
   const groundedPayload = {
     ...output,
@@ -93,16 +176,24 @@ export async function analyzeUploadedDocument({
           typeName: null,
           issuingAuthority: null,
         },
-    actionPlan: matchedCategory ? output.actionPlan : null,
+    actionPlan: groundedActionPlan,
+    warnings: usedOcrFallback
+      ? [...output.warnings, "Analyzed using Cloud Vision OCR fallback."]
+      : output.warnings,
     officialSources: matchedCategory
       ? matchedCategory.verification.official_source_urls
       : [],
+    officialDeadline,
+    personalTasks,
+    checklist,
+    calendarExports,
   };
 
   const finalValidation = AnalyzeResponseSchema.safeParse(groundedPayload);
   if (!finalValidation.success) {
     const err = new Error("Final grounded response failed schema validation.");
     err.statusCode = 422;
+    err.errorCategory = "invalid_model_output";
     throw err;
   }
 

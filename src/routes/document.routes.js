@@ -1,9 +1,17 @@
 import crypto from "node:crypto";
 import { Router } from "express";
 import { handleSingleDocumentUpload } from "../middleware/upload.middleware.js";
-import { AnalyzeLanguageSchema } from "../schemas/analyze.schema.js";
+import {
+  AnalyzeLanguageSchema,
+  CalendarExportRequestSchema,
+  SingleIcsRequestSchema,
+} from "../schemas/analyze.schema.js";
 import { analyzeUploadedDocument } from "../services/documentAnalysis.service.js";
 import { getDocumentTypesSummary } from "../services/knowledge.service.js";
+import {
+  buildCalendarExports,
+  buildIcsContent,
+} from "../utils/calendar.js";
 import { createConcurrencyLimiter } from "../utils/concurrencyLimiter.js";
 import { validateUploadedFile } from "../utils/fileValidation.js";
 import { sendSuccess } from "../utils/response.js";
@@ -13,6 +21,7 @@ export function createDocumentRouter(options = {}) {
   const {
     geminiAnalyzer,
     knowledgeLoader,
+    ocrExtractor,
     concurrencyLimiter = createConcurrencyLimiter(1),
   } = options;
 
@@ -52,6 +61,7 @@ export function createDocumentRouter(options = {}) {
           "Another document analysis is currently in progress. Please retry shortly."
         );
         busyErr.statusCode = 429;
+        busyErr.errorCategory = "concurrency_limit";
         busyErr.retryAfter = 10;
         throw busyErr;
       }
@@ -64,6 +74,7 @@ export function createDocumentRouter(options = {}) {
         requestId,
         geminiAnalyzer,
         knowledgeLoader,
+        ocrExtractor,
       });
 
       return res.status(200).json(result);
@@ -76,6 +87,46 @@ export function createDocumentRouter(options = {}) {
       if (req.file && Buffer.isBuffer(req.file.buffer)) {
         req.file.buffer = Buffer.alloc(0);
       }
+    }
+  });
+
+  router.post("/calendar/export", (req, res, next) => {
+    try {
+      const parsed = CalendarExportRequestSchema.safeParse(req.body);
+      if (!parsed.success) {
+        const err = new Error("Invalid calendar export payload.");
+        err.statusCode = 400;
+        throw err;
+      }
+
+      const events = buildCalendarExports(parsed.data);
+      return sendSuccess(res, {
+        count: events.length,
+        events,
+      });
+    } catch (err) {
+      return next(err);
+    }
+  });
+
+  router.post("/calendar/ics", (req, res, next) => {
+    try {
+      const parsed = SingleIcsRequestSchema.safeParse(req.body);
+      if (!parsed.success) {
+        const err = new Error("Invalid ICS event payload.");
+        err.statusCode = 400;
+        throw err;
+      }
+
+      const ics = buildIcsContent(parsed.data);
+      res.setHeader("Content-Type", "text/calendar; charset=utf-8");
+      res.setHeader(
+        "Content-Disposition",
+        'attachment; filename="sarkari-saathi-event.ics"'
+      );
+      return res.status(200).send(ics);
+    } catch (err) {
+      return next(err);
     }
   });
 
