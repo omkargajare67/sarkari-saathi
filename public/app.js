@@ -543,7 +543,10 @@ function renderCalendarExports(events = []) {
   }
 }
 
+let speechCancelled = false;
+
 function stopSpeech() {
+  speechCancelled = true;
   if ("speechSynthesis" in window) {
     window.speechSynthesis.cancel();
   }
@@ -554,39 +557,42 @@ function stopSpeech() {
   els.voiceStatus.textContent = "";
 }
 
-function buildSpeechScript(analysis) {
-  const parts = [];
-  if (analysis.title) parts.push(analysis.title);
+function buildSpeechChunks(analysis) {
+  const chunks = [];
+  if (analysis.title) chunks.push(analysis.title);
   if (analysis.document?.issuingAuthority) {
-    parts.push(`Issued by ${analysis.document.issuingAuthority}.`);
+    chunks.push(`Issued by ${analysis.document.issuingAuthority}.`);
   }
-  if (analysis.summary) parts.push(analysis.summary);
-  if (analysis.retakeGuidance) parts.push(analysis.retakeGuidance);
+  if (analysis.summary) {
+    // Split long summaries into sentence chunks so Chromium speechSynthesis never drops them
+    const sentences = analysis.summary.match(/[^.!?।]+[.!?।]*/g) || [analysis.summary];
+    for (const s of sentences) {
+      if (s.trim()) chunks.push(s.trim());
+    }
+  }
+  if (analysis.retakeGuidance) chunks.push(analysis.retakeGuidance);
 
   if (analysis.extractedFields?.length) {
-    const topFields = analysis.extractedFields
-      .slice(0, 6)
-      .map((f) => `${f.label}: ${f.value}`)
-      .join(". ");
-    parts.push(topFields + ".");
+    for (const f of analysis.extractedFields.slice(0, 6)) {
+      chunks.push(`${f.label}: ${f.value}.`);
+    }
   }
 
   if (analysis.officialDeadline?.displayText) {
-    parts.push(`Official deadline: ${analysis.officialDeadline.displayText}.`);
+    chunks.push(`Official deadline: ${analysis.officialDeadline.displayText}.`);
   }
 
   if (analysis.actionPlan?.consequence) {
-    parts.push(`Consequence: ${analysis.actionPlan.consequence}.`);
+    chunks.push(`Consequence: ${analysis.actionPlan.consequence}.`);
   }
 
   if (analysis.actionPlan?.steps?.length) {
-    const stepsText = analysis.actionPlan.steps
-      .map((s, i) => `Step ${i + 1}: ${s.title}. ${s.description}`)
-      .join(" ");
-    parts.push(stepsText);
+    analysis.actionPlan.steps.forEach((s, i) => {
+      chunks.push(`Step ${i + 1}: ${s.title}. ${s.description}`);
+    });
   }
 
-  return parts.join(" ");
+  return chunks;
 }
 
 function pickVoiceForLanguage(lang) {
@@ -598,57 +604,84 @@ function pickVoiceForLanguage(lang) {
         ? ["hi-IN", "hi"]
         : ["en-IN", "en-GB", "en-US", "en"];
 
+  // Prefer local OS voices first (works reliably in Brave/Chrome/Edge without network TTS blocks)
   for (const tag of preferred) {
-    const match = voices.find((v) =>
+    const localMatch = voices.find(
+      (v) => v.localService && v.lang.toLowerCase().startsWith(tag.toLowerCase())
+    );
+    if (localMatch) return localMatch;
+  }
+
+  for (const tag of preferred) {
+    const anyMatch = voices.find((v) =>
       v.lang.toLowerCase().startsWith(tag.toLowerCase())
     );
-    if (match) return match;
+    if (anyMatch) return anyMatch;
   }
   return null;
 }
 
 function startSpeech(analysis) {
-  if (!("speechSynthesis" in window)) {
+  if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") {
     els.voiceStatus.textContent = "Voice playback is not supported in this browser.";
     els.voiceStatus.classList.remove("hidden");
     return;
   }
 
   window.speechSynthesis.cancel();
-  const script = buildSpeechScript(analysis);
-  if (!script) return;
+  window.speechSynthesis.resume();
+  speechCancelled = false;
 
-  const utterance = new SpeechSynthesisUtterance(script);
+  const chunks = buildSpeechChunks(analysis);
+  if (chunks.length === 0) return;
+
   const langMap = {
     english: "en-IN",
     marathi: "mr-IN",
     hindi: "hi-IN",
   };
-  utterance.lang = langMap[analysis.language] || "en-IN";
-  utterance.rate = Number(els.voiceRateSelect.value) || 1;
-
+  const targetLang = langMap[analysis.language] || "en-IN";
   const matchedVoice = pickVoiceForLanguage(analysis.language);
-  if (matchedVoice) {
-    utterance.voice = matchedVoice;
-  }
+  const rate = Number(els.voiceRateSelect.value) || 1;
 
-  utterance.onstart = () => {
-    els.voicePlayBtn.textContent = "⏹ Stop";
-    els.voicePauseBtn.classList.remove("hidden");
-    els.voicePauseBtn.textContent = "Pause";
-    els.voiceStatus.textContent = `Speaking (${analysis.language})...`;
-    els.voiceStatus.classList.remove("hidden");
+  els.voicePlayBtn.textContent = "⏹ Stop";
+  els.voicePauseBtn.classList.remove("hidden");
+  els.voicePauseBtn.textContent = "Pause";
+  els.voiceStatus.textContent = `Speaking (${analysis.language})...`;
+  els.voiceStatus.classList.remove("hidden");
+
+  let idx = 0;
+  const speakNext = () => {
+    if (speechCancelled || idx >= chunks.length) {
+      if (!speechCancelled) stopSpeech();
+      return;
+    }
+
+    const utterance = new SpeechSynthesisUtterance(chunks[idx]);
+    utterance.lang = targetLang;
+    utterance.rate = rate;
+    if (matchedVoice) {
+      utterance.voice = matchedVoice;
+    }
+
+    utterance.onend = () => {
+      idx += 1;
+      speakNext();
+    };
+
+    utterance.onerror = (event) => {
+      if (speechCancelled || event?.error === "canceled" || event?.error === "interrupted") {
+        return;
+      }
+      stopSpeech();
+      els.voiceStatus.textContent = `Voice unavailable (${event?.error || "browser blocked TTS"}). Try Chrome/Edge or enable OS speech voices.`;
+      els.voiceStatus.classList.remove("hidden");
+    };
+
+    window.speechSynthesis.speak(utterance);
   };
 
-  utterance.onend = () => {
-    stopSpeech();
-  };
-
-  utterance.onerror = () => {
-    stopSpeech();
-  };
-
-  window.speechSynthesis.speak(utterance);
+  speakNext();
 }
 
 function renderAnalysis(analysis) {
