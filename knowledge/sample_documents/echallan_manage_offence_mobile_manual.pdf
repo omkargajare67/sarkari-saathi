@@ -1,0 +1,883 @@
+<html xmlns="HTTPS://www.w3.org/1999/xhtml" >
+<head>
+    <link rel="shortcut icon" href="HTTPS://echallan.parivahan.gov.in/www/img/favicon2.ico" type="image/vnd.microsoft.icon" />
+    <title>Ministry of Road Transport and Highways </title>
+    <!-- <script type="text/javascript"> var _paq = _paq || []; /* tracker methods like "setCustomDimension" should be called before "trackPageView" */ _paq.push(['trackPageView']); _paq.push(['enableLinkTracking']); (function() { var u="https://analytics.zerodesk.in/"; _paq.push(['setTrackerUrl', u+'piwik.php']); _paq.push(['setSiteId', '5']); var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0]; g.type='text/javascript'; g.async=true; g.defer=true; g.src=u+'piwik.js'; s.parentNode.insertBefore(g,s); })(); 
+    </script> --> 
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <link href="HTTPS://echallan.parivahan.gov.in/www/css/css.css" rel="stylesheet" type="text/css">
+    <link rel="stylesheet" href="HTTPS://echallan.parivahan.gov.in/www/theme/css/bootstrap.min.css" />
+    <link type="text/css" rel="stylesheet" href="HTTPS://echallan.parivahan.gov.in/www/css/materialize.css" media="screen,projection">
+    <link rel="stylesheet" href="HTTPS://echallan.parivahan.gov.in/www/theme/font-awesome/css/font-awesome.min.css" />
+    <link href="HTTPS://echallan.parivahan.gov.in/www/css/animate.css" rel="stylesheet">
+    <link type="text/css" rel="stylesheet" href="HTTPS://echallan.parivahan.gov.in/www/css/materio.css" data-id="style-switch">
+
+    <link type="text/css" rel="stylesheet" href="HTTPS://echallan.parivahan.gov.in/www/css/materialadmin.css">
+    <link type="text/css" rel="stylesheet" href="HTTPS://echallan.parivahan.gov.in/www/css/material-design-iconic-font.min.css">
+
+    <script type="text/javascript" src="HTTPS://echallan.parivahan.gov.in/www/js/jquery-1.js"></script>
+    <script src="HTTPS://echallan.parivahan.gov.in/www/theme/js/angular/angular.min.js"></script>
+    <script src="HTTPS://echallan.parivahan.gov.in/www/theme/js/angular/angular-resource.min.js"></script>
+    <script type="text/javascript" src="HTTPS://echallan.parivahan.gov.in/www/js/materialize.js"></script>
+
+    <script src="HTTPS://echallan.parivahan.gov.in/www/theme/js/angular/angular-cookies.js"></script>
+    <script src="HTTPS://echallan.parivahan.gov.in/www/angular/angularjs-dropdown-multiselect.js"></script>
+
+    <script src="HTTPS://echallan.parivahan.gov.in/www/js/63d0445130d69b2868a8d28c93309746.js"></script>
+    <script src="HTTPS://echallan.parivahan.gov.in/www/js/angular-file-upload.min.js" charset="UTF-8" type="text/javascript"></script>
+
+    <script src="HTTPS://echallan.parivahan.gov.in/www/lib/rateit/ng-rateit.js" type="text/javascript"></script>
+    <link type="text/css" rel="stylesheet" href="HTTPS://echallan.parivahan.gov.in/www/lib/rateit/ng-rateit.css">
+    <link type="text/css" rel="stylesheet" href="HTTPS://echallan.parivahan.gov.in/www/css/sweetalert.css">
+
+    <!--    for  multi select dropdown-->
+    <script src="HTTPS://echallan.parivahan.gov.in/www/js/angular-animate.min.js"></script>
+    <script src="HTTPS://echallan.parivahan.gov.in/www/js/angular-aria.min.js"></script>
+    <script src="HTTPS://echallan.parivahan.gov.in/www/js/angular-messages.min.js"></script>
+    <script src="HTTPS://echallan.parivahan.gov.in/www/js/svg-assets-cache.js"></script>
+    <script src="HTTPS://echallan.parivahan.gov.in/www/js/angular-material.js"></script>
+    <script src="HTTPS://echallan.parivahan.gov.in/www/js/assets-cache.js"></script>
+    <script src="HTTPS://echallan.parivahan.gov.in/www/js/sweetalert.min.js"></script>
+    <script src="HTTPS://echallan.parivahan.gov.in/www/js/count-to.js"></script>
+    <script src="HTTPS://echallan.parivahan.gov.in/www/js/bootstrap.min.js"></script>
+<!-- <link rel="stylesheet" href="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.css" /> -->
+    <style>
+        .wrapper {
+            min-height: 430px;
+            background-color: #E5E6E6;
+        }
+        .footer-section a.ui-link {
+            color: #3388cc !important;font-size: 15px;
+            font-weight: 700 !important;
+            font-family: "Helvetica Neue",Helvetica,Arial,sans-serif !important;
+            text-shadow: rgb(243, 243, 243) 0px 1px 0px;
+        }
+        .footer-section{
+            padding-top:20px;
+        }
+        .show_on_mobile{
+            display: none;
+        }
+        
+        @media (max-width: 768px) {
+            .hide_on_mobile {
+                display: none !important;
+            }
+            .show_on_mobile{
+                display: block;
+            }
+        }
+    </style>
+    <!-- Google tag (gtag.js) --> 
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-6VSXC8S7SM"></script> 
+    <script> window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-6VSXC8S7SM'); 
+    </script>
+</head>
+ 
+<script src="HTTPS://echallan.parivahan.gov.in/www/js/languages/lang_en.js"></script>
+<!--Language Setting END ----------------->
+<body class="loaded" style="background-color: white;overflow:hidden" id="body" ng-app="echallan">
+<div class="pageheader full-content bg-blue " style="height: auto;padding-bottom: 10px;">
+    <div class="row" style="margin-top: 10px;">
+        <div class="col s12 m2" style=" display: inline-block;text-align:center;alignment-adjust: central;vertical-align: middle;">
+            <a href="HTTPS://echallan.parivahan.gov.in"><img src="HTTPS://echallan.parivahan.gov.in/www/img/gov.png" alt="" height="70px;"  style="float"></a>
+        </div><!--.col-->
+        <div class="col s12 m8 pull-right hide_on_mobile" style="text-align: right; margin-top: 10px;">
+               <div class="row s12 m12"  style=""><font size="3" color="#1c84c6"> </font></div>
+                <font size="5" ><b>eChallan - Digital Traffic/Transport Enforcement Solution								</b></font>
+                <br/>
+                <font size="3" color="#4182f8" style="margin-left:35%">An Initiative of MoRTH, Government of India							</font>
+        </div>
+        <div class="col s12 m8 pull-right show_on_mobile" style="text-align: right; margin-top: 10px;">
+               <div class="row s12 m12"  style=""><font size="3" color="#1c84c6"> </font></div>
+                <font size="4" ><b>eChallan - Digital Traffic/Transport Enforcement Solution								</b></font>
+                <br/>
+                <font size="3" color="#4182f8">An Initiative of MoRTH, Government of India							</font>
+        </div>
+        <div class="row s12 m12">
+
+        </div><!--.col-->
+        <div class="col s12 m8 "></div>
+    </div><!--.row-->
+</div><!--.page-header-->
+<!-- <div id="zerodesk-ticket-plugin-popup">12</div> -->
+
+<!-- <h5>
+    <span style="color:red;font-size: 25px;text-transform: uppercase;"> <b style="padding-left: 5px;padding-right: 5px;">Important Notice</b></span><br>
+    <div style="text-align:center;">
+    <span style="color:#000000; font-size: 20px">Due to maintenance work, <a style="color:blue" href="https://echallan.parivahan.gov.in/">eChallan Application </a> will be down on Monday, i.e 16 Dec 2019 between 09:30 PM to 10:30 PM.</span>
+    </div>
+</h5> -->
+
+
+<!--
+<h5>
+    <span style="color:red;font-size: 25px"> <b style="padding-left: 5px;padding-right: 5px;">Important Notice: Amendment of MV Act 2019.</b></span><br>
+    <div style="text-align:center;">
+    <span style="color:#000000; font-size: 22px">Please see the user manual for Update Offence Penalty. <a href="https://echallan.parivahan.gov.in/www/ManageOffence-Web-App.pdf" target="_blank"  style="color:blue;font-size: 22px">Web Application</a> | <a href="https://echallan.parivahan.gov.in/www/ManageOffence-Mobile-App.pdf" target="_blank"  style="color:blue;font-size: 22px">Mobile Application</a></span>  
+    </div>
+</h5>
+ -->
+
+
+
+<!--<marquee>
+<h5  >
+    <span style="background-color: red;color: white;font-size: 20px; padding: 10px;"> <b style="padding-left: 5px;padding-right: 5px;">Important Notice: Due to maintenance work, <a href="https://echallan.parivahan.gov.in">https://echallan.parivahan.gov.in </a> will be down on 19th July 2019 (Friday) from 8:30 PM to 9:00 PM.</b> </span>
+</h5>
+</marquee>-->
+<!-- <marquee scrollamount="2">
+<h5>
+    <span style="background-color: red;color: white;font-size: 20px; padding: 10px;"> <b style="padding-left: 5px;padding-right: 5px;">Important Notice: We have come across a fake website https://echallanparivahan.in which is being used to misguide common citizen and fraudulently collect online payment for fake traffic violation cases. The site has a similar URL and look and feel as our own portal  https://echallan.parivahan.gov.in.  You are request to take further preventive action, wide circulation and if possible, filing of FIR.</b> </span>
+</h5>
+</marquee> -->
+
+<!-- <marquee scrollamount="8">
+<h5>
+    <span style="background-color: red;color: white;font-size: 20px; padding: 10px;"> <b style="padding-left: 5px;padding-right: 5px;">Important Notice: Due to maintenance activities, the eChallan application will not be available during 09:00PM to 10:00PM on 8th March 2025. Inconvenience caused to users are highly regretted.</b> </span>
+</h5>
+</marquee> -->
+
+<!-- <marquee scrollamount="8">
+<h5>
+    <span style="background-color: red;color: white;font-size: 20px; padding: 10px;"> <b style="padding-left: 5px;padding-right: 5px;">Important Notice: Due to maintenance activities, Online payment functionality will not be available for Odisha State during the 11:00AM to 02:00PM on 13th Apr 2023 and 03:00PM to 04:00PM on 16th Apr 2023. Inconvenience caused to users are highly regretted.</b> </span>
+</h5>
+</marquee> -->
+
+<!-- <marquee>
+<h5>
+    <span style="color: #26a69a;font-size: 18px;padding: 10px;"> <b style="padding-left: 5px;padding-right: 5px;">Important Notice: If your payment is pending, stuck or deducted from your account, please use the <a href="HTTPS://echallan.parivahan.gov.in/payment-verification" target="_blank" data-role="none" style = "color:#FFA500;">Check Pending Transaction</a> modules to verify your transaction status.</b> </span>
+</h5>
+</marquee> -->
+
+<!-- <marquee scrollamount="8">
+<h5>
+    <span style="background-color: red;color: white;font-size: 20px; padding: 10px;"> <b style="padding-left: 5px;padding-right: 5px;">Important Notice: Due to maintenance activities for the Jegras (JH Treasury Payment Gateway), online payment services will not be available for Jharkhand State from 00:01 AM on 16-11-2025 to 11:59 PM on 17-11-2025. The inconvenience caused to users is highly regretted.</b> </span>
+</h5>
+</marquee> -->
+
+  <!--<marquee>
+<h5>
+    <span style="color: #26a69a;font-size: 18px;padding: 10px;"> <b style="padding-left: 5px;padding-right: 5px;">Important Notice: Due to unscheduled maintenance work some services will not available  </span>
+</h5>
+</marquee> -->
+
+<marquee scrollamount="10">
+<h5>
+    <span style="background-color: red;color: white;font-size: 20px; padding: 10px;"> <b style="padding-left: 5px;padding-right: 5px;">Important Notice: Please beware of fraudulent websites and mobile apps impersonating our echallan services. Access our portal only through this official website/app. We never request your password, OTP, payment details or sensitive personal information via calls, emails, or messages or links. Report any suspicious activity immediately to police authorities.</b> </span>
+</h5>
+</marquee>
+
+
+<style>
+    lable {
+        color:#851209;
+    }
+    .swal-wide{
+        width:75% !important;
+    }
+    
+    #ind-menu .ui-link {
+        color: #FFFFFF !important;
+        font-weight: 400 !important;
+        font-family: "Helvetica Neue",Helvetica,Arial,sans-serif !important;
+        text-shadow: none !important;
+    }
+    .swal-border{ border:10px solid #4182F8; }
+    
+    .dropdown-menu {
+            background-color: #4182f8!important;
+        }
+    .dropdown-menu >li >a:hover {
+        background-color: #2265de!important;
+    }
+    .blink { animation: blinker 0.9s step-start infinite;
+             text-transform:none; color:#fff !important;
+             background-color:#40E0D0;
+             padding:0px 10px;10px;0px;
+             margin:-8px -7px 0px 0px; 
+             font-weight: bold;
+            }
+        @keyframes blinker {
+        50% { opacity: 1;
+        background-color:#FFA500;
+        }
+        }
+    .kl_menu_bar{
+        font-size: 9px !important;
+    }
+    .kl_pay_now{
+        font-size: 7px !important;
+    }
+    .choose_lang{
+       height:27px;
+       width:auto;
+       background-color:#4182f8;
+       border:none;
+       border-radius:2px;
+       color: #fff;
+       font-weight: none;
+       font-size:14px;
+       float:right;
+       margin-top:-4px;
+    }
+    .kl_card_panel{
+        font-size: 10px !important;
+    }
+    .footer-section{
+       padding-top:70px !important;
+    }
+    .wrapper {
+        min-height: 550px !important;
+    }
+    .kl_link{
+     font-size:9px !important;
+    }  
+    .show_on_mobile{
+        display: none;
+    }
+
+    @media (max-width: 768px) {
+        .hide_on_mobile {
+            display: none;
+        }
+        .show_on_mobile{
+            display: block;
+        }
+    } 
+</style>
+<script>
+   $(document).ready(function() {       
+        $(body).css('overflow','auto');
+   });
+
+</script>
+<script type="text/javascript">
+    document.addEventListener('contextmenu', function (e) {
+       e.preventDefault();
+    });
+    document.addEventListener('keydown', function (e) {
+        // Disable Ctrl+U
+        if (e.ctrlKey && e.key.toLowerCase() === 'u') {
+            e.preventDefault();
+        }
+
+        // Disable Ctrl+S
+        if (e.ctrlKey && e.key.toLowerCase() === 's') {
+            e.preventDefault();
+        }
+
+        // Disable F12
+        if (e.key === 'F12') {
+            e.preventDefault();
+        }
+
+        // Disable Ctrl+Shift+I / Ctrl+Shift+J
+        if (e.ctrlKey && e.shiftKey &&
+            ['i', 'j'].includes(e.key.toLowerCase())) {
+            e.preventDefault();
+        }
+    });
+</script>
+<div id="ind-menu" style="height: 40px;background-color:#4182F8" ng-controller="IndexController">
+
+        <div class="en_menu_bar" style="color: white;font-size: initial;padding: 10px;" data-ng-init="showPopup('important_alert')">
+        <div class="dropdown">
+            <a href="javascript:void(0);" class="dropdown-toggle" data-toggle="dropdown" style="float:left;border-radius:10%;overflow:hidden;margin-right: 5px;color: #fff; font-weight: 600;" aria-expanded="false">
+                Check Online Services								 <i class="fa fa-angle-down"></i>
+            </a>
+            <ul class="dropdown-menu" style="margin-top: 30px !important;">
+                <li>
+                    <a href="https://traffic.delhipolice.gov.in/echallan/index/update-mobile" target="_blank"> 
+                        <span style="color: #fff; font-weight: 600;"><i class="fa fa-angle-right"></i> Check Delhi Traffic Challan								</span>
+                    </a>
+                </li>
+                <li class="divider"></li>
+                <li>
+                    <a href="https://traffic.delhipolice.gov.in/notice/pay-notice/" target="_blank"> 
+                        <span style="color: #fff; font-weight: 600;"><i class="fa fa-angle-right"></i> Check Delhi Traffic Notice								</span>
+                    </a>
+                </li>
+                <li class="divider"></li>
+                <li>
+                    <a href="HTTPS://echallan.parivahan.gov.in/payment-verification"> 
+                        <span style="color: #fff; font-weight: 600;"><i class="fa fa-angle-right"></i> Check Pending Transaction								 </span>
+                    </a>
+                </li>
+                <!-- <li class="divider"></li>
+                <li>
+                    <a href="HTTPS://echallan.parivahan.gov.in/index/accused-challan"> 
+                        <span style="color: #fff; font-weight: 600;"><i class="fa fa-angle-right"></i> Check Challan Status								 </span>
+                    </a>
+                </li> -->
+                <li class="divider"></li>
+                <li>
+                    <a href="https://vahan.parivahan.gov.in/vahanpgi/faces/ui/transactionStatus.xhtml" target="_blank" data-role="none"> 
+                        <span style="color: #fff; font-weight: 600;"><i class="fa fa-angle-right"></i> Check Vahan PGI Transaction Status	 </span>
+                    </a>
+                </li>
+                <li class="divider"></li>
+                <li>
+                    <a href="https://vahan.parivahan.gov.in/eTransPgi/transactionStatus" target="_blank" data-role="none"> 
+                        <span style="color: #fff; font-weight: 600;"><i class="fa fa-angle-right"></i> Check eTrans PGI Transaction Status	 </span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        |    
+        <span class="hide_on_mobile">            
+        <a href=""><span ng-click="showPopup('value_indicators')" style="color: #fff; font-weight: 600;">  eChallan Value Indicators								 </span>
+        </a>|  
+        <a href=""> <span ng-click="showPopup('enablers')" style="color: #fff; font-weight: 600;"> eChallan Enabler								</span></a> |  
+        <a href=""> <span ng-click="showPopup('core_benefits')" style="color: #fff; font-weight: 600;"> eChallan Core Benefits								 </span></a>| 
+        <a href=""> <span ng-click="showPopup('what_echallan')" style="color: #fff; font-weight: 600;"> What Is eChallan?								</span></a>
+        |
+         </span> 
+        <a href="https://echallan.parivahan.nic.in/echallanreport/#" target="_blank"> 
+            <span style="color: #fff; font-weight: 600;"> Report / Dashboard </span>
+        </a>
+        |
+        <span class="show_on_mobile"> 
+            </br>
+        </span> 
+        
+        <a class="btn waves-effect waves-light blink en_pay_now" href="HTTPS://echallan.parivahan.gov.in/index/accused-challan" style="all:none;"> Pay Online								</a>
+        <a class="btn waves-effect waves-light blink en_pay_now" href="HTTPS://echallan.parivahan.gov.in/index/challan-services" style="margin-left: 5px;">eChallan Services </a>
+        <select id="language" class="waves-effect waves-light choose_lang" data-role="none">
+                                     <option value="en" >English								</option>
+                                     <option value="hi" >Hindi								</option>
+                                     <option value="kl" >Malayalam								</option>
+                                     <option value="ma" >Marathi								</option>
+                      </select>
+    </div>
+</div>
+<div class="wrapper" ng-controller="IndexController" ng-init="resetCookies()">
+    <!-- NextGen eChallan Updates -->
+    <div class="row">
+        <div class="col s12 m4" >&nbsp;</div>
+        <div class="col s12 m4" >
+            <div class="alert alert-warning" style="margin-top:10px">
+                MZ, JK, MH, MN, NL, CG, PY, AN, GA, ML, AS, BR, CH, KA, LA, JH, SK, HP, PB, DD, AR, UK, HR, TN, WB, RJ, GJ, AP, UP, KL, TR, DL State Officers, kindly login on <a href="https://echallan.parivahan.nic.in/challan/challan-services" target="_blank"><b><u>NextGen eChallan</u></b></a> portal
+            </div>
+        </div> 
+        <div class="col s12 m4">&nbsp;</div>
+    </div> 
+    
+    <section class="subscribe-container" id="loginPanel" style="background-color:#e5e6e6;">
+
+        <div class="row">
+            <div class="col s12 m4" style="display:block">
+                &nbsp;&nbsp;&nbsp;&nbsp;
+            </div>
+            <div class="col s12 m4" >
+                                <div class="alert alert-warning" role="alert" style="margin-top:10px" ng-hide="invalidUsername">
+                    Login session timeout.                </div>
+                
+                <div id ="flashMsgContainerDiv" class="alert alert-warning" role="alert" style="margin-top:10px; display: none;">
+                    <span id="flashMsgContainer"></span>
+                </div>
+
+                <div style="visibility: visible; animation-name: fadeIn;margin-top:0px" class="card wow fadeIn animated" >
+                    <form class="" id="login" name="login" action="index/sign-in" method="post" autocomplete="off">
+                    <!--<form class="" id="login" name="login" method="post" autocomplete="off">-->
+                        <div class="form-container  z-depth-5" ><br/><center>
+                <!--<h6 style="font-size:16px;padding:15px 0;margin-top:-1px;background-color: #4182F8;color:#fff;"> <i>One Nation One Challan</i></h6>-->
+                                <div id="step1" style="width:80%;display:block">
+                                    <div class="photo"></div>
+                                    <div class="row">
+                                        <div class="input-field col s12">
+                                            <input tabindex="1" class = "" placeholder="Enter Username								" id="userName" maxlength="70" name="userName" type="text" ng-model='loginForm.userName' autocomplete="off" >
+                                                                                    </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="input-field col s12">
+                                            <input placeholder="Enter Password								" id="password"  maxlength="15" type="password" ng-model="loginForm.password" autocomplete="off" >
+                                            <input id="loginHashKey" name ="loginHashKey" type ="hidden" value = "585e1ea43f5d9dc79803cc093c1326fc" autocomplete="off" >
+                                            <input  id="aesPassword" data-role="none" name="password" type="password" ng-model="loginForm.aesPassword"  hidden>
+                                        </div>
+                                    </div> 
+                                    <div class="row">
+                                       <div class="col-sm-3">&nbsp;</div>
+                                       <div class="col-sm-3">
+                                           <img src="HTTPS://echallan.parivahan.gov.in/index/captcha-login" id='captchaimg3' data-role="none"><br>
+                                       </div>
+                                       <div class="col-sm-5">
+                                           <a data-role="none" href='javascript: refreshCaptcha3();'><i class="fa fa-refresh fa-2x" aria-hidden="true"></i></a>
+                                       </div>
+                                    </div>
+                                    <div class="row">
+                                    
+                                       <div class="col-sm-12">
+                                          
+                                           <input data-role="none" id="username_captcha" placeholder="Captcha								" maxlength="6" name="username_captcha" type="text" ng-model="loginForm.username_captcha">
+                                       </div>
+                                       
+                                    </div>
+
+                                    <div class="row">
+
+                                        <div class="input-field col s12">
+                                            <span class="btn waves-effect waves-light" id="form" style="color: #FFF; width:100%;text-align:center;background-color:#4182F8" name="next">Submit								</span>
+                                        </div>
+                                        <!--<a tabindex="3" href="/echallan/index/login" style="all:none;float:left;color:#4182F8; text-transform: capitalize">Accused Login</a>-->
+                                        <div class="input-field col s12">
+                                            <a tabindex="2" href="#" class="btn waves-effect waves-light" id="nextBtn" style="color: #FFF; width:100%;text-align:center;background-color:#4182F8;display: none; " name="nextBtn"></a>
+                                            <a tabindex="3" href="https://echallan.parivahan.gov.in/index/challan-services" class="en_link" style="all:none;float:left;color:#4182F8; text-transform: capitalize">Get Challan Details								</a>
+                                            <a tabindex="4" href="#" class = "need-help en_link" id="needHelp" style="margin:0px;all:none;float:right;color:#4182F8; text-transform: capitalize">Forget Password							</a>
+
+                                        </div>
+                                        </div>
+
+                                    <div class="panel-body"><center>
+                                        </center>
+                                    </div>
+                                </div>
+                                <!--  Code commit start-->
+                                <!-- <div id="step_otp" style="width:80%;display:none">
+                                    <a href="#" id='goBackUName' title="Go back" style="float:left;text-decoration:none;color:#B9B9B9"><i class="fa fa-arrow-left fa-2x"></i></a>
+                                   <div class="photo"></div>
+                                           <div class="row">
+                                                  <div class="input-field col s12">
+                                                     <input tabindex="1" class = "" id="login_otp" name="login_otp" placeholder="Enter OTP" type="text" ng-model='loginForm.otp' autocomplete="off" >
+                                                     <small style="text-align: left">Please enter OTP sent to your mobile phone. Valid for 5 min. Do not share OTP for security reason.</small>
+                                                 </div>
+                                            </div>
+                                         <div class="row">
+
+                                             <div class="input-field col s12">
+                                                <span class="btn waves-effect waves-light" ng-click="verifyLoginOtp()" id="verify" style="color: #FFF; width:100%;text-align:center;background-color:#4182F8" name="verify">Verify OTP</span>
+                                             </div>
+                                         <div class="input-field col s12">
+                                        <a tabindex="2" href="#" class="btn waves-effect waves-light" id="otpBtn" style="color: #FFF; width:100%;text-align:center;background-color:#4182F8;display: none; " name="otpBtn"></a>
+                                        <a tabindex="3" href="{{baseUrl}}/index/accused-challan" style="float:left;color:#4182F8; text-transform: capitalize">Get Challan Details</a>
+                                        <a tabindex="4" href="#" ng-click="resendLoginOtp()" class = "resend-otp" id="resendOTP" style="margin:0px;float:right;color:#4182F8; text-transform: capitalize">Resend OTP</a>
+                                    </div>
+                                </div>
+
+                            <div class="panel-body"><center></center></div>
+                        </div> -->
+
+                        <!--  Code commit end-->
+                                <div id="step2" style="width:80%;display:none">
+                                    <!-- <a href="#" id='goBack' title="Go back" style="float:left;text-decoration:none;color:#B9B9B9"><i class="fa fa-arrow-left fa-2x"></i>
+                                    </a> -->
+                                    
+                                    <div class="photo"></div>
+                                    <center><span style="margin-left: 10%; font-family: 'Comic Sans MS', cursive, sans-serif ;font-size: 20px;">{{ loginForm.userName}}</span></center>
+
+                                    <div class="row">
+                                        <div class="input-field col s12">
+                                               <input placeholder="Enter OTP Code								" id="otp" name="otp" type="password" ng-model="loginForm.otp" autocomplete="off" style="display:none">
+                                        </div>
+                                    </div>
+                                           
+                                    <div class="row">
+                                        <div class="input-field col s12">
+                                            <!--<button type="submit" class="btn waves-effect waves-light" style="width:100%;text-align:center;background-color:#4182F8" name="login">Submit
+                                            </button> -->
+                                             <button type="button" id="otpLogin" class="btn waves-effect waves-light" style="width:100%;text-align:center;background-color:#4182F8" name="submit">Submit								                                            </button>
+                                        </div>
+                                        <a href="#" class = "need-help" style="all:none;float:right;color:#4182F8; text-transform: capitalize">Forget Password							?</a></div>
+
+                                    <div class="panel-body"><center>
+                                        </center>
+                                    </div>
+                                </div>
+                            </center>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <center class="hide_on_mobile">
+            <div class="card-panel en_card_panel" style="width: 150px;height: 30px;font-size: 11px;margin-top: -6px; padding: 9px;color: black"> <center><i>One Nation One Challan								</i></center></div>
+        </center>
+    </section>
+    <!-- subscribe  -->
+    <section class="subscribe-container" id="helpPanel" style="background-color:#e5e6e6;display:none">
+        <div class="container">
+            <div class="row">
+                <div class="col s12 m2" style="display:block">
+                    &nbsp;&nbsp;&nbsp;&nbsp;
+                </div>
+                <div class="col s12 m8">
+                    <div style="visibility: visible; animation-name: fadeIn;" class="card wow fadeIn animated" >
+                        <div class="card-content">
+
+                            <div class="row">
+                                <div class="col s12">
+                                    <h4>Having trouble signing in								?</h4>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <form class="col s12" autocomplete="off" ng-submit="forgetPassword()">
+                                    <span class="pull-left {{textColor}}" style="margin-left: 45px;width: 85%">{{alertMessage}}</span>
+                                    <div id='test1_div' class="with-gap info_div" ng-hide="forget_otp" style="display:block;margin-left: 30px;width: 85%">
+                                        <div class="row" >
+                                            <input type ="email"  ng-model="forgetPass.username" autocomplete="off" class="with-gap group2"  id="passEmail" style="display:block;margin-left: 30px;" placeholder="Enter Username								" required>
+                                        </div>   
+                                        <div class="row">
+                                            <div class="col-sm-3">
+                                                 <img src="HTTPS://echallan.parivahan.gov.in/index/captcha-login" style="display:block;margin-left: 30px;" id='captchaimg2' data-role="none"><br>
+                                            </div>
+                                            <div class="col-sm-7">
+                                                  <a data-role="none" href='javascript: refreshCaptcha2();'><i class="fa fa-refresh fa-2x" aria-hidden="true"></i></a>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-12">
+                                                   <input data-role="none" id="captcha2" style="display:block;margin-left: 30px;" placeholder="Captcha								" maxlength="6" name="forgot_captcha" type="text" ng-model="forgetPass.captcha">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div  class="col s12" ng-hide="forget_otp">
+                                        <span ng-show="passLoader" style="float:right;margin-top: 10px;"> &nbsp;<i class="fa fa-spinner fa-pulse"></i> </span>
+                                        <button class="btn red waves-effect waves-light" style="float:right;color:white" type="submit" name="confirm">Confirm								</button>
+                                        <a class="btn red waves-effect waves-light cancelHelp" style="float:right;color:white;margin-right:10px;" type="submit" name="action">Cancel								</a>
+                                    </div>
+                                </form>
+
+                                <form class="col s12" autocomplete="off" ng-submit="resetPassword()">
+                                    <div id='test1_div' class="with-gap info_div"  style="display:block;margin-left: 30px;width: 85%" ng-show="forget_otp">
+                                        <div class="row">
+                                            <input type ="text"  ng-model="forgetPass.otp" autocomplete="off" class="with-gap group2"   style="display:block;margin-left: 30px;" placeholder="Enter OTP Code								" minlength="6"  maxlength="6" required>
+
+                                            <input type ="password" ng-model="forgetPass.password" autocomplete="off" class="with-gap group2"   style="display:block;margin-left: 30px;" placeholder="Enter Password								" minlength="8" maxlength="15" required>
+
+                                            <input type ="password"  ng-model="forgetPass.confirmPassword" autocomplete="off" class="with-gap group2" style="display:block;margin-left: 30px;" placeholder="Confirm Password								" minlength="8" maxlength="15" required>
+                                            
+                                        </div>    
+                                        <div class="row" >
+                                            <div class="col-sm-3">
+                                                 <img src="HTTPS://echallan.parivahan.gov.in/index/captcha-login" style="display:block;margin-left: 30px;" id='captchaimg4' data-role="none"><br>
+                                            </div>
+                                            <div class="col-sm-7">
+                                                  <a data-role="none" href='javascript: refreshCaptcha4();'><i class="fa fa-refresh fa-2x" aria-hidden="true"></i></a>
+                                            </div>
+                                        </div>
+                                        <div class="row" >
+                                            <div class="col-sm-12">
+                                                   <input data-role="none" id="captcha4" style="display:block;margin-left: 30px;" placeholder="Captcha								" maxlength="6" name="forgot_captcha" type="text" ng-model="forgetPass.resetCaptcha" required>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div  class="col s12" ng-show="forget_otp">
+                                        <span ng-show="passLoader" style="float:right;margin-top: 10px;"> &nbsp;<i class="fa fa-spinner fa-pulse"></i> </span>
+                                        <button class="btn red waves-effect waves-light" style="float:right;color:white" type="submit" name="confirm">Confirm								</button>
+                                        <a class="btn red waves-effect waves-light" style="float:right;color:white;margin-right:10px;"  name="action" href="">Cancel								</a>
+                                    </div>
+                                </form>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+                <div class="col s12 m2"></div>
+            </div>
+        </div>
+    </section>
+</div>
+<!-- end wrapper -->
+<script src="HTTPS://echallan.parivahan.gov.in/www/js/jquery.md5.js"></script>
+<!--<script src="HTTPS://echallan.parivahan.gov.in/www/js/sha256.js"></script>-->
+<script src="HTTPS://echallan.parivahan.gov.in/www/js/hmac-sha256.js"></script>
+<script src="HTTPS://echallan.parivahan.gov.in/www/js/enc-base64-min.js"></script>
+
+
+<script type="text/javascript">
+
+    $(window).resize(function() {
+        var pageHeight =$(window).height()-250;
+        $('#loginPanel').css('height',pageHeight);
+    });
+
+    $(document).ready(function () {
+
+        refreshCaptcha3();
+        var pageHeight =$(window).height()-250;
+        $('#loginPanel').css('height',pageHeight);
+        
+            $('#password, #username_captcha, #otp').bind("cut copy paste",function(e) {
+                 e.preventDefault();
+            });
+
+        $("#form").click(function(e) {  
+        var userName = $('#userName').val();
+        if ((userName == '') || (userName.length>70) || !(String(userName).match(/^([a-zA-Z0-9_.+-])+\@(([a-zA-Z0-9-])+\.)+([a-zA-Z0-9]{2,4})+$/))) {
+          // highlight the input field if nothing found in input
+          $('#userName').css('background-color', '#FFE4E1');
+          $('#userName').addClass('form-error');
+          $('#userName').focus();
+          var tmr = setInterval(function(){ $('#userName').css('background-color', '#FFFFFF'); $('#userName').removeClass('form-error'); clearInterval(tmr); }, 4000);
+          return false;
+        }
+        
+        if ($('#password').val() == '') {
+                // highlight the input field if nothing found in input
+                e.preventDefault();
+                $('#password').css('background-color', '#FFE4E1');
+                $('#password').addClass('form-error');
+                $('#password').focus();
+                var tmr = setInterval(function(){ $('#password').css('background-color', '#FFFFFF'); $('#password').removeClass('form-error'); clearInterval(tmr); }, 4000);
+                return false;
+        }
+
+        var username_captcha = $('#username_captcha').val();
+        if ((username_captcha == '') || (username_captcha.length!=6)) {
+          // highlight the input field if nothing found in input
+          e.preventDefault();
+          $('#username_captcha').css('background-color', '#FFE4E1');
+          $('#username_captcha').addClass('form-error');
+          $('#username_captcha').focus();
+          var tmr = setInterval(function(){ $('#username_captcha').css('background-color', '#FFFFFF'); $('#username_captcha').removeClass('form-error'); clearInterval(tmr); }, 4000);
+          return false;
+        }
+        
+        var password = CryptoJS.SHA256($('#password').val());
+        password = CryptoJS.SHA256(password+'585e1ea43f5d9dc79803cc093c1326fc');
+        password = CryptoJS.enc.Base64.stringify(password);
+            $('#aesPassword').val(password);
+        var userName = $('#userName').val();
+        var username_captcha = $('#username_captcha').val();
+        var loginHashKey = $('#loginHashKey').val();
+        
+            $.ajax({
+                url: "HTTPS://echallan.parivahan.gov.in"+"/index/sign-in",
+                type: "POST",
+                data: {'userName': userName, 'password':password, 'captcha': username_captcha,'loginHashKey':loginHashKey},
+                dataType: 'json',
+                success: function(rdata, textStatus, jqXHR) {
+                    $('#flashMsgContainerDiv').css("display","none");
+                    $('#otp').css("display","none");
+                    refreshCaptcha3();
+                    if(rdata.status=='redirect'){
+                        $('#username_captcha').val('');
+                        $('#password').val('');
+                        $('#userName').val('');
+                        location.replace('https://103.195.218.159/login');
+                    }else if(rdata.status=='error'){
+                        $('#flashMsgContainerDiv').css("display","block");
+                        $('#flashMsgContainer').text(lang[rdata.message]);
+                        $('#username_captcha').val('');
+                        //location.reload();
+                    }else if(rdata.status=='success'){
+                       if(rdata.is_otp==1){
+                          $('#nextBtn').click();
+                          $('#otp').css("display","block");
+                          $('#flashMsgContainerDiv').css("display","block");
+                          $('#flashMsgContainer').text(lang[rdata.message]+rdata.mobile_no);
+                          $('#username_captcha').val('');
+                       }else{
+                          location.replace(rdata.url);
+                       }
+                       
+                    }else{
+                        $('#flashMsgContainerDiv').css("display","block");
+                        $('#flashMsgContainer').text(lang[SOMETHING_WENT_WRONG]);
+                        $('#username_captcha').val('');
+                    }
+                },
+                error: function(jqXHR, textStatus, errorThrown) {
+                        $('#otp').css("display","none");
+                        $('#flashMsgContainerDiv').css("display","block");
+                        $('#flashMsgContainer').text(lang[SOMETHING_WENT_WRONG]);
+                        refreshCaptcha3();
+                        $('#username_captcha').val('');
+                }
+            });
+
+        });
+                
+        $('#nextBtn').click(function () {
+                $('#step1').css('display', 'none');
+                $('#step2').css('display', 'block');
+        });
+        
+        $("#otpLogin").click(function(e) {  
+        
+        
+        if ($('#otp').val() == '') {
+                    // highlight the input field if nothing found in input
+                    $('#otp').css('background-color', '#FFE4E1');
+                    $('#otp').addClass('form-error');
+                    $('#otp').focus();
+                    var tmr = setInterval(function(){ $('#otp').css('background-color', '#FFFFFF'); $('#otp').removeClass('form-error'); clearInterval(tmr); }, 4000);
+                    return false;
+        }
+        
+        var password = $('#aesPassword').val();
+        var userName = $('#userName').val();
+        var loginHashKey = $('#loginHashKey').val();
+        var otp = $('#otp').val();
+        
+            $.ajax({
+                url: "HTTPS://echallan.parivahan.gov.in"+"/index/otp-login",
+                type: "POST",
+                data: {'userName': userName, 'password':password,'loginHashKey':loginHashKey,'otp':otp},
+                dataType: 'json',
+                success: function(rdata, textStatus, jqXHR) {
+                    $('#flashMsgContainerDiv').css("display","none");
+                    //$('#otp').css("display","none");
+                    refreshCaptcha3();
+                    if(rdata.status=='error'){
+                        $('#flashMsgContainerDiv').css("display","block");
+                        $('#flashMsgContainer').text(lang[rdata.message]);
+                        location.reload();
+                    }else if(rdata.status=='success'){
+                        location.replace(rdata.url);
+                    }else{
+                        $('#flashMsgContainerDiv').css("display","block");
+                        $('#flashMsgContainer').text(lang[SOMETHING_WENT_WRONG]);
+                        location.reload();
+                    }
+                },
+                error: function(jqXHR, textStatus, errorThrown) {
+                        $('#otp').css("display","none");
+                        $('#flashMsgContainerDiv').css("display","block");
+                        $('#flashMsgContainer').text(lang[SOMETHING_WENT_WRONG]);
+                        refreshCaptcha3();
+                        location.reload();
+                }
+            });
+
+        });
+
+       
+       $('#goBack').click(function () {
+       $('#step2').css('display', 'none');
+               $('#step1').css('display', 'block');
+       });
+
+     /*commit code ends*/
+                $('.need-help').click(function () {
+        $('#loginPanel').css('display', 'none');
+                $('#helpPanel').css('display', 'block');
+        });
+        $('.cancelHelp').click(function () {
+        $('#loginPanel').css('display', 'block');
+                $('#helpPanel').css('display', 'none');
+        });
+                $("input[name='group1']").change(function () {
+        $('.info_div').css('display', 'none');
+                $('#' + this.id + '_div').css('display', 'block');
+        });
+                $("input[name='group2']").change(function () {
+        $('.group2').css('display', 'none');
+                $('#' + this.id + '_input').css('display', 'block');
+        });
+                $("input[name='group3']").change(function () {
+        $('.group3').css('display', 'none');
+                $('#' + this.id + '_input').css('display', 'block');
+        });
+    });
+    
+        function refreshCaptcha3(){
+           var img = document.images['captchaimg3'];
+           img.src = "HTTPS://echallan.parivahan.gov.in" +'/index/captcha-login'+"?rand="+Math.random()*1000;
+           //console.log(img.src);
+        }      
+        function refreshCaptcha2(){
+           var img = document.images['captchaimg2'];
+           img.src = "HTTPS://echallan.parivahan.gov.in" +'/index/captcha-login'+"?rand="+Math.random()*1000;
+           //console.log(img.src);
+        }
+
+        function refreshCaptcha4(){
+           var img = document.images['captchaimg4'];
+           img.src = "HTTPS://echallan.parivahan.gov.in" +'/index/captcha-login'+"?rand="+Math.random()*1000;
+        }
+
+</script>
+<div class="" style="height:auto;background-color: #E5E6E6 !important;padding-top: -10px;height: 40px"></div>
+<footer class="footer-section" style="height:auto;background-color: #E5E6E6 !important;">
+
+           
+    <div class="footer-copyright">
+
+        <div class="row">
+            <div class="col s12 m12 grey-text" style="text-align:center">
+                <font color="#000000">
+                    <a href="HTTPS://echallan.parivahan.gov.in/policy/terms-of-use" data-role="none" class="ui-link">Terms of Use								
+ |</a>
+                    <a href="HTTPS://echallan.parivahan.gov.in/policy/privacy-policy" data-role="none" class="ui-link">Privacy Policy								
+ |</a>
+                    <a href="HTTPS://echallan.parivahan.gov.in/policy/copyright-policy" data-role="none" class="ui-link">Copyright Policy								
+ |</a>
+                    <a href="HTTPS://echallan.parivahan.gov.in/policy/hyperlink-policy" data-role="none" class="ui-link">Hyperlink Policy								
+ |</a>
+                    <a href="HTTPS://echallan.parivahan.gov.in/policy/contact-us" data-role="none" class="ui-link">Contact Us								
+</a>
+                </font>
+            </div>
+        </div>
+       
+        <div class="row">
+            <div class="col s12 m3 grey-text" style=" display: inline-block;text-align:left;alignment-adjust: central;vertical-align: middle;" >
+                <img src="HTTPS://echallan.parivahan.gov.in/www/img/logo1.png" alt="" height="60px" style="padding-top:1% ;" />
+            </div>
+            <div class="col s12 m6 grey-text" style="text-align:center">
+                <p style="font-size: 16px;color: #212121; padding-top:5px; ">For Any Technical Problems Related To Echallan You May Contact								<br>
+                <span style="color: #1B84F1;"  class="ui-link">Email								: helpdesk-echallan[at]gov[dot]in </span><br>
+                OR								 Phone								:  0120-4925505  (Timings								: 6:00 AM - 10:00 PM)</p>
+                <font color="#8E9292">  Copyright 								 &#xA9; 2026 National Informatics Centre								</font>
+            </div>
+            <div class="col s12 m3 grey-text" style=" display: inline-block;text-align:right;alignment-adjust: central;vertical-align: middle;" >
+                <img src="HTTPS://echallan.parivahan.gov.in/www/img/nic_logo.png" alt="" height="40px" style="padding-top:1% ;" />
+            </div>
+        </div>
+    </div>
+   
+</footer>
+<!-- /.wrapper -->
+
+<script type="text/javascript">
+    var defaultUrl = 'HTTPS://echallan.parivahan.gov.in';
+    var auth_user = null;
+</script>
+<script src="HTTPS://echallan.parivahan.gov.in/www/angular/ng-map.js"></script>
+<script src="HTTPS://echallan.parivahan.gov.in/www/js/TweenMax.min.js"></script>
+<script type="text/javascript" src="HTTPS://echallan.parivahan.gov.in/www/module/app.js"></script>
+<!--controllers-->
+<script type="text/javascript" src="HTTPS://echallan.parivahan.gov.in/www/module/controllers/index-controller.js"></script>
+<script type="text/javascript" src="HTTPS://echallan.parivahan.gov.in/www/module/controllers/gsticket-controller.js"></script>
+<!--directives-->
+<script type="text/javascript" src="HTTPS://echallan.parivahan.gov.in/www/module/directives/directive.js"></script>
+<!--library-->
+<script type="text/javascript" src="HTTPS://echallan.parivahan.gov.in/www/js/ngStorage.min.js"></script>
+<script type="text/javascript" src="HTTPS://echallan.parivahan.gov.in/www/lib/angular-md5.js"></script>
+<!--services-->
+<script src="HTTPS://echallan.parivahan.gov.in/www/module/services/auth-service.js"></script>
+<script src="HTTPS://echallan.parivahan.gov.in/www/module/services/service.js"></script>
+<!-- <script src="HTTPS://echallan.parivahan.gov.in/www/js/zerodeskWebPlugin.js"></script> -->
+
+
+</body>
+<script>
+    $(document).ready(function () {
+            var current_lang = 'en';
+            $("#language").val(current_lang);
+            $("#language").on('change',function(){
+                var default_lang = $(this).val();
+                $.ajax({
+                            url: "HTTPS://echallan.parivahan.gov.in"+"/index/reset-session",
+                            type: "POST",
+                            data: {'default_lang': default_lang},
+                            dataType: 'json',
+                            success: function(rdata, textStatus, jqXHR) {
+                                location.reload();
+                            },
+                            error: function(jqXHR, textStatus, errorThrown) {
+                                location.reload();  
+                            }
+                });
+            });
+    });
+</script>
+<!-- <script src="https://mib.gov.in/sites/all/themes/mib/js/mib-banner.js"></script>
+<script src="https://echallan.parivahan.gov.in/docs/banner.js"></script> -->
+</html>

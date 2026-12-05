@@ -1,0 +1,161 @@
+{
+  "document_type": "Pune Municipal Corporation (PMC) Property Tax Bill, Assessment & Concession Notices",
+  "issuing_authority": "Pune Municipal Corporation (PMC) - Taxation and Tax Collection Department (कर आकारणी व कर संकलन विभाग, पुणे महानगरपालिका)",
+  "recognition_phrases": [
+    "Pune Municipal Corporation",
+    "पुणे महानगरपालिका",
+    "Taxation and Tax Collection Department",
+    "कर आकारणी व कर संकलन विभाग",
+    "Property Tax Bill",
+    "मिळकत कर बिल",
+    "Property ID",
+    "Section ID",
+    "Peth ID",
+    "Account Number",
+    "Annual Rateable Value",
+    "वार्षिक करयोग्य मूल्य",
+    "The Assessor & Collector of Tax, P.M.C. Pune",
+    "PT-3",
+    "PT3",
+    "40% concession",
+    "Section 267A",
+    "Maharashtra Municipal Corporation Act",
+    "propertytax.punecorporation.org"
+  ],
+  "important_fields": [
+    {
+      "field_name": "Property ID (Section ID / Peth ID / Account Number)",
+      "description": "Unique identifier assigned by PMC to the property (e.g., format like O/1/12/...). Required for viewing bills, paying online, and printing receipts."
+    },
+    {
+      "field_name": "Owner / Taxpayer Name & Property Address",
+      "description": "Registered property owner name and location within PMC ward/peth limits."
+    },
+    {
+      "field_name": "Property Type & Construction Type",
+      "description": "Classification such as Residential, Non-Residential, Mixed, Industrial, or Open Land; construction type (RCC, Simple, Patra Shed)."
+    },
+    {
+      "field_name": "Carpet Area & Annual Rateable Value (ARV)",
+      "description": "Property tax is assessed on carpet area, ready reckoner rates, property type, and construction type."
+    },
+    {
+      "field_name": "Tax Components",
+      "description": "General Tax (Municipal Tax), Water Tax (if applicable), and Government Taxes such as Education Cess and Employment Guarantee Tax."
+    },
+    {
+      "field_name": "Arrears & Penalty Amount",
+      "description": "Unpaid previous dues and 2% per month penalty / 1% government tax notice fee."
+    },
+    {
+      "field_name": "Rebate / Concession Applied",
+      "description": "Early payment rebate on General Tax (5% or 10%, subject to current-year PMC circular), 40% rebate in residential taxable value (Annual Rateable/Taxable Value via Form PT-3), or eco-friendly rebates (Solar/Rainwater Harvesting/Vermiculture)."
+    },
+    {
+      "field_name": "Financial Year & Half-Year Period",
+      "description": "First half (1 April to 30 September) and Second half (1 October to 31 March)."
+    },
+    {
+      "field_name": "Challan / Receipt Number & Payment Date",
+      "description": "Reference numbers generated upon payment for downloading official tax receipts."
+    }
+  ],
+  "document_meaning": "An official municipal tax demand, assessment, or concession document issued by Pune Municipal Corporation for properties and open lands within PMC limits. It specifies the property's assessed tax for the financial year (split into two half-year cycles), any carried-forward arrears, applicable penalties, and eligible rebates or concessions.",
+  "citizen_action_steps": [
+    "Locate your Property ID (Section ID, Peth ID, and Account Number) on the bill or search via registered mobile number on propertytax.punecorporation.org.",
+    "Verify owner name, carpet area, property usage (residential vs. non-residential), and whether the 40% self-occupied residential concession (if eligible) is reflected.",
+    "Check the total payable amount, arrears, and time-sensitive early-payment rebate eligibility on propertytax.punecorporation.org for the current financial year.",
+    "Pay the full bill online via propertytax.punecorporation.org (PAY ONLINE tab) or pay (including partial payment) offline at PMC Ward Offices, Citizen Facilitation Centres (CFC), Kiosks, or authorized bank branches (Cosmos, HDFC, ICICI, Bank of Maharashtra).",
+    "Download and save the official payment receipt from the TAX RECEIPT tab on propertytax.punecorporation.org.",
+    "If the 40% rebate in residential taxable value (for self-occupied residential property) is missing or needs restoration, submit Form PT-3 with attested supporting documents and the prescribed Rs. 25 fee at the local PMC Ward Office / CFC.",
+    "If there is a billing or assessment discrepancy, contact the concerned Peth Inspector / Divisional Inspector or email propertytax@punecorporation.org with Property ID and payment/assessment details."
+  ],
+  "required_documents": [
+    {
+      "purpose": "New Property Tax Assessment",
+      "documents": [
+        "Ownership proof: Sale Deed / Index II / 7-12 Extract / City Survey Extract",
+        "Building Permission Department documents: Building Permission Certificate, Occupancy Certificate / Building Completion Certificate, Approved Plan"
+      ]
+    },
+    {
+      "purpose": "Transfer of Ownership by Inheritance",
+      "documents": [
+        "Death Certificate of property owner",
+        "Affidavit of heirship / Succession Certificate issued by Court",
+        "Certified copy of Registered Will (if applicable)",
+        "Property tax payment receipt for entire financial year",
+        "Abstract of Property Card"
+      ]
+    },
+    {
+      "purpose": "40% Rebate in Residential Taxable Value (Form PT-3, Self-Occupied Property)",
+      "documents": [
+        "Filled Form PT-3 (official PMC Taxation Department form, Rs. 25 prescribed fee per Standing Committee Resolution)",
+        "Any 2 attested proofs of self-occupation/identity: Voter ID Card, Passport, Driving License, Gas Card, Ration Card, Aadhaar Card, or Housing Society NOC confirming self-occupancy (if in a society)",
+        "Copy of current year's property tax bill (चालू वर्षाचे देयक) and Property Tax No Objection Certificate (NOC)",
+        "Copy of property tax bill for any other property owned within Pune city / PMC limits (if applicable)"
+      ]
+    },
+    {
+      "purpose": "Eco-Friendly Rebates (Solar Water Heating / Rainwater Harvesting / Vermiculture)",
+      "documents": [
+        "Prescribed PMC rebate application form (SolarHeating.pdf, rainharvesting.pdf, or Vermiculture.pdf) with installation proof"
+      ]
+    }
+  ],
+  "where_to_obtain_documents": [
+    "Property Tax Bill & Online Tax Receipt: https://propertytax.punecorporation.org/ (TAX BILL and TAX RECEIPT tabs), Indian Post, or concerned PMC Ward Office.",
+    "Form PT-3 & Rebate Forms (Solar, Rainwater Harvesting, Vermiculture, Ex-Army, Freedom Fighter): https://propertytax.punecorporation.org/ (Forms section) or PMC Ward Offices / Citizen Facilitation Centres (CFC).",
+    "Index II / Registered Sale Deed: Sub-Registrar Office / Department of Registration and Stamps (IGR Maharashtra).",
+    "7/12 Extract / Property Card: Mahabhulekh (mahabhulekh.mahabhumi.gov.in) / City Survey Office.",
+    "Building Permission / Occupancy / Completion Certificate: PMC Building Permission Department."
+  ],
+  "deadline_rules": {
+    "time_sensitive_warning": "Annual payment and rebate deadlines are time-sensitive and subject to change via annual PMC circulars. Do not rely on a hardcoded date without verifying the current financial year's official notice on propertytax.punecorporation.org.",
+    "first_half_year_period": "1 April to 30 September. Discrepancy recorded in official PMC sources: live faq.aspx states 31 May as the last date for the 5%/10% early-payment rebate on full-year payment, whereas the older official FAQ PDF (pmc_sarathi_faq_in_english.PDF) states 30 June.",
+    "second_half_year_period": "1 October to 31 March; last date for payment is 31 December (per both live faq.aspx and FAQ PDF, subject to current-year verification).",
+    "new_construction_reporting": "Property owner must communicate to PMC within 15 days of completion of construction or actual date of occupation.",
+    "assessment_processing_time": "21 days if no objection is raised; 45 days if an objection is received."
+  },
+  "penalty_rules": {
+    "late_payment_penalty": "2% fine per month on unpaid property tax and arrears. Per official PMC FAQ, for the first half year, 2% per month is charged starting 1 July; for the second half year, 2% per month is charged starting 1 January.",
+    "government_tax_notice_fee": "1% notice fee is charged in case of non-payment of government taxes (Education Cess, Employment Guarantee Tax) on due dates.",
+    "illegal_construction_or_unapproved_change_of_use": "Two times additional property tax as per Section 267A of the Maharashtra Municipal Corporation Act.",
+    "pt3_self_occupied_rebate": "40% rebate in residential taxable value (Annual Taxable/Rateable Value) for owner-occupied residential properties — NOT a 40% reduction in the entire tax bill (water/government/other charges may still apply separately).",
+    "early_payment_rebates": "Time-sensitive (verify current-year circular): 10% or 5% discount on General Tax on full-year payment within the notified early-payment window. Note discrepancy: live faq.aspx bases the Rs. 25,000 threshold on Annual Rateable Value (ARV), whereas the older FAQ PDF bases Rs. 25,000 on the demand amount of General Tax.",
+    "eco_friendly_rebates": "5% discount on Municipal Taxes (excluding Water Tax & Government Taxes) for one approved project (Solar Water Heating, Vermiculture, or Rainwater Harvesting) and 10% discount for two projects (Residential properties only)."
+  },
+  "official_payment_channels": [
+    "Online Portal (Full Payment Only): https://propertytax.punecorporation.org/ (PAY ONLINE tab) via Net Banking, Credit/Debit Card, UPI, Wallets, NEFT/RTGS.",
+    "PMC Ward Offices (30 Ward Offices) & Citizen Facilitation Centres (CFC): Cash, Cheque, Demand Draft (DD) — partial payments allowed offline.",
+    "PMC Kiosk Machines.",
+    "Authorized Bank Branches: Cosmos Bank, HDFC Bank, ICICI Bank, Bank of Maharashtra.",
+    "Postal Cheque/DD (for out-of-Pune taxpayers): Drawn in favor of 'The Assessor & Collector of Tax, P.M.C. Pune', addressed to Deputy Commissioner, The Assessor and Collector of Tax, PMC Main Building, Shivajinagar, Pune 411005.",
+    "PMC CARE Mobile App (Android / iOS)."
+  ],
+  "official_contact_details": {
+    "office_address": "PMC Main Building, Near Mangla Theatre, Shivajinagar, Pune - 411005, Maharashtra, India",
+    "helpline_phone": "1800 1030 222",
+    "fax": "020-25501104",
+    "email": "propertytax@punecorporation.org",
+    "local_grievance_authority": "Concerned Peth Inspector and Divisional Inspector at the local PMC Ward Office"
+  },
+  "official_source_urls": [
+    "https://propertytax.punecorporation.org/",
+    "https://propertytax.punecorporation.org/faq.aspx",
+    "https://propertytax.punecorporation.org/contact.aspx",
+    "https://propertytax.punecorporation.org/pdf/pmc_sarathi_faq_in_english.PDF",
+    "https://propertytax.punecorporation.org/pdf/pmc_sarathi_faq_in_marathi.pdf",
+    "https://propertytax.punecorporation.org/pdf/PT1%20To%20PT%2010/PT3-Marathi.pdf",
+    "https://propertytax.punecorporation.org/pdf/SolarVermiRain/SolarHeating.pdf",
+    "https://propertytax.punecorporation.org/pdf/SolarVermiRain/rainharvesting.pdf",
+    "https://www.pmc.gov.in/"
+  ],
+  "verified_on": "2026-12-05",
+  "limitations": [
+    "A blank or redacted official PMC Property Tax Bill sample PDF is not hosted as a standalone file on propertytax.punecorporation.org; viewing a bill requires a valid Property ID.",
+    "Discrepancy between official PMC sources: live faq.aspx lists 31 May as the early-payment rebate cutoff and Rs. 25,000 ARV as the 10%/5% threshold, whereas the older official FAQ PDF (pmc_sarathi_faq_in_english.PDF) lists 30 June and Rs. 25,000 General Tax demand as the threshold. Annual deadlines must be verified for the current financial year.",
+    "The link 'pdf/1000 & Above SQFT Assessment.pdf' on the PMC portal returned HTTP 404 when checked on 2026-12-05."
+  ]
+}

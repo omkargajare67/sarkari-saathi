@@ -1,0 +1,117 @@
+{
+  "document_type": "Maharashtra Traffic Police & Parivahan e-Challan / Violation Notice",
+  "issuing_authority": "Additional Director General of Police (Traffic), Maharashtra State (Mumbai) / Pune City Traffic Police / Ministry of Road Transport & Highways (MoRTH - Parivahan)",
+  "recognition_phrases": [
+    "E-Challan Payment Maharashtra State",
+    "Maharashtra Traffic Police",
+    "Additional Director General of Police (Traffic)",
+    "NextGen eChallan",
+    "Parivahan",
+    "Challan No.",
+    "Vehicle No.",
+    "Offence",
+    "Compounding Fee",
+    "Motor Vehicles Act",
+    "Virtual Court",
+    "vcourts.gov.in",
+    "Lok Adalat",
+    "mahatrafficechallan.gov.in",
+    "echallan.parivahan.gov.in"
+  ],
+  "important_fields": [
+    {
+      "field_name": "Challan Number / Notice Number",
+      "description": "Unique alphanumeric identifier for the traffic violation notice."
+    },
+    {
+      "field_name": "Vehicle Registration Number & Chassis/Engine Last 4 Digits",
+      "description": "Registration number (e.g., MH-12-...) used to look up and verify pending challans."
+    },
+    {
+      "field_name": "Date, Time & Location of Violation",
+      "description": "Timestamp and spot/camera location where the offence was recorded."
+    },
+    {
+      "field_name": "Violated Section & Offence Description",
+      "description": "Applicable section of the Motor Vehicles Act / Central Motor Vehicles Rules (e.g., signal jumping, no helmet, overspeeding, no parking)."
+    },
+    {
+      "field_name": "Fine / Compounding Amount (INR)",
+      "description": "Statutory penalty amount payable to settle the offence."
+    },
+    {
+      "field_name": "Evidence (ANPR / CCTV Photo or Officer Details)",
+      "description": "Photographic evidence captured by traffic cameras or issuing traffic officer details."
+    },
+    {
+      "field_name": "Challan Status",
+      "description": "Indicates whether the challan is Pending, Paid/Disposed, Under Grievance Review, or Forwarded to Virtual Court / Regular Court."
+    }
+  ],
+  "document_meaning": "An official digital traffic violation notice issued by Maharashtra Traffic Police (or integrated with the national MoRTH Parivahan e-Challan system) for an observed traffic offence. It notifies the vehicle owner/driver of the violation, photographic/officer evidence, statutory fine amount, and options to either pay the compounding fee or file an official grievance.",
+  "citizen_action_steps": [
+    "Verify the challan authenticity only on official portals: https://mahatrafficechallan.gov.in/ or https://echallan.parivahan.gov.in/ (never pay via unverified SMS links).",
+    "Enter your Vehicle Registration Number (and Challan No. or last 4 digits of Chassis/Engine number on Parivahan) and inspect the violation date, location, and photographic evidence.",
+    "If the challan is valid and still in 'Pending' state on the portal, pay the fine online via Net Banking, UPI, or Credit/Debit Card and download the official payment receipt.",
+    "If the challan was issued in error (e.g., wrong number plate read by ANPR camera, cloned plate, vehicle not at location), DO NOT pay the fine; instead submit a formal grievance through the grievance module on mahatrafficechallan.gov.in or echallan.parivahan.gov.in with supporting evidence (e.g., GPS logs, toll receipts, vehicle photos).",
+    "If the challan status shows it has been forwarded to Virtual Court (after the standard payment window), check and settle or contest it on https://vcourts.gov.in/virtualcourt/ or during an officially notified Lok Adalat session."
+  ],
+  "required_documents": [
+    {
+      "purpose": "Checking & Paying an e-Challan",
+      "documents": [
+        "Vehicle Registration Number",
+        "Challan Number OR Last 4 digits of Chassis/Engine Number (for Parivahan)",
+        "Registered Mobile Number (for OTP/linking)"
+      ]
+    },
+    {
+      "purpose": "Filing a Wrong-Challan Grievance",
+      "documents": [
+        "Challan Number & Vehicle Number",
+        "Supporting proof of error (e.g., clear vehicle photo showing mismatched make/color, toll receipt, GPS log, or parking slip)"
+      ]
+    }
+  ],
+  "where_to_obtain_documents": [
+    "Maharashtra e-Challan Copy & Payment Receipt: https://mahatrafficechallan.gov.in/",
+    "National Parivahan e-Challan & Receipt: https://echallan.parivahan.gov.in/",
+    "Vehicle RC / Chassis & Engine Details: Vehicle Registration Certificate (RC) or mParivahan / DigiLocker app.",
+    "Virtual Court Case Status & Payment: https://vcourts.gov.in/virtualcourt/"
+  ],
+  "deadline_rules": {
+    "standard_payment_window": "UNVERIFIED EXACT CUTOFF: The exact number of days before a Maharashtra / Pune Traffic Police e-Challan is automatically forwarded to Virtual Court is unverified from a primary Maharashtra Government Gazette PDF (third-party sources variously cite 45, 60, or 90 days, or Central Motor Vehicles Rules Rule 167).",
+    "court_escalation": "Unpaid challans beyond the applicable window may be forwarded to Virtual Courts (vcourts.gov.in) or regular traffic courts / Lok Adalats, after which regular portal payment may be disabled."
+  },
+  "penalty_rules": {
+    "compounding_fee": "Determined by the specific offence under the Motor Vehicles Act, 1988 (as amended in 2019) and Maharashtra State compounding notifications.",
+    "non_payment_consequences": "Forwarding to Virtual Court / regular court, court summons, potential blacklisting/blocking of Vahan/Sarathi services (e.g., RC transfer, fitness, license renewal), or driving license suspension for chronic defaulters.",
+    "lok_adalat_or_ots_schemes": "Compoundable offences (excluding serious offences like drunk driving) may be settled during officially notified National Lok Adalats or state-notified settlement drives; citizens should verify official MSLSA/DLSA notifications."
+  },
+  "official_payment_channels": [
+    "Maharashtra Traffic Police e-Challan Portal: https://mahatrafficechallan.gov.in/ (UPI, Net Banking, Credit/Debit Cards).",
+    "National Parivahan e-Challan Portal: https://echallan.parivahan.gov.in/.",
+    "Virtual Courts Portal (for court-forwarded challans): https://vcourts.gov.in/virtualcourt/.",
+    "Authorized Traffic Police / Lok Adalat counters (when applicable)."
+  ],
+  "official_contact_details": {
+    "maharashtra_operator": "Additional Director General of Police (Traffic), Maharashtra State, Mumbai",
+    "maharashtra_echallan_helpdesk_phone": "844 844 8960",
+    "maharashtra_echallan_helpdesk_email": "helpdesk@mahatrafficechallan.gov.in",
+    "national_parivahan_helpdesk_email": "helpdesk-echallan@gov.in"
+  },
+  "official_source_urls": [
+    "https://mahatrafficechallan.gov.in/",
+    "https://echallan.parivahan.gov.in/",
+    "https://echallan.parivahan.gov.in/www/ManageOffence-Web-App.pdf",
+    "https://echallan.parivahan.gov.in/www/ManageOffence-Mobile-App.pdf",
+    "https://vcourts.gov.in/virtualcourt/",
+    "https://parivahan.gov.in/"
+  ],
+  "verified_on": "2026-12-05",
+  "limitations": [
+    "A blank or redacted official Maharashtra Traffic e-Challan notice PDF is not hosted as a standalone sample file; the downloaded PDFs from echallan.parivahan.gov.in are official NextGen eChallan ManageOffence user manuals.",
+    "The direct URL https://mahatrafficechallan.gov.in/MH-Echallan-Grievance returned HTTP 404 when queried directly outside the main portal session; citizens should access the grievance link from the main portal https://mahatrafficechallan.gov.in/.",
+    "Exact current Maharashtra-specific compounding fee schedule (INR per offence) and exact day-count cutoff (45 vs 60 vs 90 days) for Pune Traffic Police auto-forwarding to Virtual Court were not verified from a primary Maharashtra Government Gazette PDF in this step."
+  ]
+}

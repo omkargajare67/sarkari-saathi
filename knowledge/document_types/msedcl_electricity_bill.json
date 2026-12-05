@@ -1,0 +1,149 @@
+{
+  "document_type": "MSEDCL (Mahavitaran) Electricity Bill & Disconnection / Security Deposit Notices",
+  "issuing_authority": "Maharashtra State Electricity Distribution Co. Ltd. (MSEDCL / Mahavitaran) - A Government of Maharashtra Undertaking (regulated by MERC)",
+  "recognition_phrases": [
+    "MSEDCL",
+    "MAHADISCOM",
+    "Mahavitaran",
+    "महावितरण",
+    "Maharashtra State Electricity Distribution Co. Ltd.",
+    "Bill of Supply",
+    "Consumer Number",
+    "ग्राहक क्रमांक",
+    "Billing Unit",
+    "Sanctioned Load",
+    "Contract Demand",
+    "Delayed Payment Charges",
+    "DPC",
+    "Prompt Payment Discount",
+    "PPD",
+    "Fuel Adjustment Charges",
+    "FAC",
+    "Wheeling Charges",
+    "Section 56",
+    "Electricity Act, 2003",
+    "Additional Security Deposit",
+    "ASD",
+    "27AAECM2933K1ZB",
+    "mahadiscom.in"
+  ],
+  "important_fields": [
+    {
+      "field_name": "Consumer Number (12-digit)",
+      "description": "Unique service connection identifier required for bill lookup, payment, and power failure SMS/missed-call complaints."
+    },
+    {
+      "field_name": "Billing Unit (BU / Sub-Division S/DN)",
+      "description": "4-digit Billing Unit code and sub-division office responsible for the connection."
+    },
+    {
+      "field_name": "Bill No. / GGN, Bill Date & Bill Month",
+      "description": "Unique bill tracking number, generation date, and billing cycle."
+    },
+    {
+      "field_name": "Consumer Name, Address, Tariff Category & Sanctioned Load",
+      "description": "Registered consumer details, tariff code (e.g., LT-I Residential), and sanctioned load / contract demand (kW / kVA)."
+    },
+    {
+      "field_name": "Meter Number, Reading Dates & Units Consumed (kWh / kVAh)",
+      "description": "Previous and current meter readings, multiplying factor (MF), meter status, and billed units."
+    },
+    {
+      "field_name": "Billing Breakdown",
+      "description": "Fixed/Demand Charges, Energy Charges, Wheeling Charges, Fuel Adjustment Charges (FAC), Electricity Duty, Tax on Sale of Electricity, Current Interest, and Arrears."
+    },
+    {
+      "field_name": "Payment Summary Block (Due Date, Prompt Payment Date, If Paid Up-to, If Paid After)",
+      "description": "Shows net Amount Payable by Due Date, Prompt Payment Discount (PPD) / Digital Payment Discount, Delayed Payment Charges (DPC), and Amount Payable After Due Date."
+    },
+    {
+      "field_name": "Security Deposit (SD) Held & Interest / ASD Notice",
+      "description": "Tracks consumer security deposit maintained under Section 47 of the Electricity Act, 2003, annual interest credited, and any Additional Security Deposit (ASD) demand."
+    },
+    {
+      "field_name": "UPI QR Code / NEFT-RTGS Virtual Account Details",
+      "description": "Printed payment QR code and virtual bank account details (for HT/large LT consumers)."
+    }
+  ],
+  "document_meaning": "An official monthly electricity consumption bill (Bill of Supply) or statutory notice (such as a Section 56 disconnection warning or Additional Security Deposit demand) issued by MSEDCL under Maharashtra Electricity Regulatory Commission (MERC) regulations. It details energy consumed, regulated tariff components, early-payment incentives, due dates, and legal consequences of non-payment.",
+  "citizen_action_steps": [
+    "Verify your 12-digit Consumer Number, Billing Unit (BU), Bill Month, and Meter Reading (Current vs. Previous).",
+    "Check the Payment Summary Block for the Prompt Payment Discount date, standard Due Date, and whether any Previous Arrears or Additional Security Deposit (ASD) are included.",
+    "Pay on or before the Prompt Payment date (if shown) to avail Prompt Payment Discount, or before the Due Date to avoid Delayed Payment Charges (DPC).",
+    "If you received a Section 56 disconnection notice (15-day written notice), clear the full arrears immediately via official MSEDCL channels and retain the payment receipt.",
+    "Note MSEDCL's official warning: paying online after the due date does not automatically halt disconnection/penal actions already in motion; report the receipt to the local sub-division office or helpline if disconnection is imminent.",
+    "For billing errors, meter faults, or online payment issues, lodge a complaint via the MSEDCL portal/app, toll-free helpline (1912 / 19120 / 1800-233-3435 / 1800-212-3435), or email customercare@mahadiscom.in / helpdesk_pg@mahadiscom.in."
+  ],
+  "required_documents": [
+    {
+      "purpose": "Online Bill View & Payment",
+      "documents": [
+        "12-digit Consumer Number",
+        "4-digit Billing Unit (BU) code (required for Quick Pay / WSS lookup)"
+      ]
+    },
+    {
+      "purpose": "Billing / Online Payment Dispute or Disconnection Halt Request",
+      "documents": [
+        "Copy of Electricity Bill / Section 56 Notice",
+        "Online Payment Receipt / Transaction Reference Number",
+        "Registered Mobile Number / Email"
+      ]
+    },
+    {
+      "purpose": "Name Change / Load Change / New Connection",
+      "documents": [
+        "Identity proof, ownership/occupancy proof, and existing bill/consumer number (exact checklist depends on service type on WSS portal)"
+      ]
+    }
+  ],
+  "where_to_obtain_documents": [
+    "View/Download Bill & Pay Online: MSEDCL Web Self Service (WSS) at https://wss.mahadiscom.in/wss/wss?uiActionName=getViewPayBill or Mahavitaran Mobile App.",
+    "Security Deposit Estimation Guide: https://wss.mahadiscom.in/wss/images/SecurityDeposite_Estimation.pdf",
+    "Commercial Circulars, MERC Tariff Orders & Supply Code: https://www.mahadiscom.in/",
+    "Offline Assistance: Nearest MSEDCL Consumer Facilitation Center (CFC) or Sub-Division Office."
+  ],
+  "deadline_rules": {
+    "bill_due_date": "Printed on each monthly bill; payment on or before this date avoids Delayed Payment Charges (DPC).",
+    "prompt_payment_window": "Specified on the bill (typically within 7 days of bill issue date per MERC tariff framework) to avail Prompt Payment Discount.",
+    "section_56_1_disconnection_notice": "Under Section 56(1) of the Electricity Act, 2003, MSEDCL must serve not less than 15 days' clear written notice before disconnecting supply for non-payment.",
+    "section_56_2_recovery_limitation": "Under Section 56(2) of the Electricity Act, 2003, no sum due is recoverable after 2 years from the date it first became due unless continuously shown as recoverable arrears in bills."
+  },
+  "penalty_rules": {
+    "delayed_payment_charges_dpc": "Under the 2023 MERC tariff framework, Delayed Payment Charges (DPC) are levied at 1.25% on simple interest basis for the FIRST month of delay on the total billed amount (not a flat 1.25% charged identically every subsequent month); for extended arrears, MERC regulations specify tiered Interest on Delayed Payment (e.g., 12% p.a. beyond 60–90 days and 15% p.a. beyond 90 days in earlier schedules). Current rates are governed by MERC's 5th Control Period MYT Order (Case No. 217 of 2024 dated 28 March 2025) and the post-remand Review Order in Case No. 75 of 2025 dated 25 March 2026 — verify exact current-year DPC/PPD clauses against the active MERC order.",
+    "prompt_payment_discount_ppd": "1% discount on monthly charges (excluding taxes and duties) if paid within the prompt payment window (historically 7 days from bill issue date; verify against MERC Case No. 75 of 2025 for FY 2025-30).",
+    "digital_payment_discount": "0.25% discount (subject to applicable MERC tariff order caps) for eligible digital payments (verify against active MERC order).",
+    "disconnection_and_reconnection": "Non-payment after expiry of a Section 56 notice leads to disconnection; supply is restored only after full payment of arrears, security deposit dues, and applicable reconnection charges."
+  },
+  "official_payment_channels": [
+    "MSEDCL Web Self Service (WSS) / Quick Pay: https://wss.mahadiscom.in/wss/wss?uiActionName=getViewPayBill (Net Banking, Credit/Debit Card, UPI, Wallets).",
+    "Mahavitaran Official Mobile App.",
+    "UPI QR Code printed directly on the MSEDCL physical/PDF bill.",
+    "NEFT / RTGS via virtual bank account details printed on HT / large LT bills.",
+    "MSEDCL Consumer Facilitation Centers (CFC) and authorized collection counters."
+  ],
+  "official_contact_details": {
+    "corporate_office": "Prakashgad, Plot No. G-9, Anant Kanekar Marg, Bandra (East), Mumbai - 400051",
+    "national_toll_free": "1912 / 19120",
+    "msedcl_toll_free": "1800-233-3435 / 1800-212-3435",
+    "customer_care_email": "customercare@mahadiscom.in",
+    "online_payment_helpdesk": "helpdesk_pg@mahadiscom.in | 022-26478246",
+    "ht_and_new_connection_helpdesk": "022-26478989 / 022-26478899",
+    "power_failure_missed_call": "022-50897100 (from registered mobile number)",
+    "power_failure_sms": "Type NOPOWER <12 digit Consumer number> and send to 9930399303",
+    "official_website": "https://www.mahadiscom.in"
+  },
+  "official_source_urls": [
+    "https://www.mahadiscom.in/en/home/",
+    "https://www.mahadiscom.in/en/contact-us/",
+    "https://www.mahadiscom.in/conditions-online-payment/",
+    "https://wss.mahadiscom.in/wss/wss?uiActionName=getViewPayBill",
+    "https://wss.mahadiscom.in/wss/images/SecurityDeposite_Estimation.pdf"
+  ],
+  "verified_on": "2026-12-05",
+  "limitations": [
+    "An unauthenticated standalone blank/sample LT Energy Bill PDF was not directly downloadable from wss.mahadiscom.in without a live Consumer Number and Billing Unit.",
+    "Exact per-unit slab tariffs, fixed charges, reconnection fee amounts, and current-period DPC/PPD schedules depend on the active MERC Multi-Year Tariff (MYT) Order (Case No. 217 of 2024 dated 28 March 2025 and post-remand Review Order in Case No. 75 of 2025 dated 25 March 2026 for FY 2025-30). Historical 2023 rates (such as 1.25% DPC for the first month of delay) must not be treated as guaranteed current without checking the full text of Case No. 75 of 2025.",
+    "Exact text of MSEDCL's internal Section 56 disconnection notice template was observed only via search summaries/third-party uploads, not as a direct official PDF download."
+  ]
+}
