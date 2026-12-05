@@ -12,6 +12,7 @@ const state = {
   mahadbtSchemesLoaded: false,
   mahadbtChecklistState: loadMahadbtChecks(),
   lastMahadbtReport: null,
+  selectedMahadbtSchemeId: null,
 };
 
 const els = {
@@ -1015,167 +1016,230 @@ fetchHealthAndTypes();
 
 function renderMahadbtResults(entries) {
   els.mahadbtSchemesList.replaceChildren();
-  for (const item of entries) {
-    const scheme = item.scheme || item;
-    const status = item.eligibilityStatus || null;
-    const reasons = item.reasons || [];
-    const channelRec = item.channelRecommendation || null;
+  if (!entries || entries.length === 0) return;
 
-    const card = document.createElement("article");
-    card.className = `card scheme-card ${status ? `scheme-${status}` : ""}`;
-
-    const badges = document.createElement("div");
-    badges.className = "badges-row";
-
-    if (status) {
-      const sb = document.createElement("span");
-      sb.className = `status-badge ${
-        status === "eligible"
-          ? "status-success"
-          : status === "conditionally_eligible"
-            ? "status-needs_review"
-            : "status-unsupported"
-      }`;
-      sb.textContent = status.replace("_", " ");
-      badges.appendChild(sb);
-    }
-
-    const compBadge = document.createElement("span");
-    const compLevel = scheme.formComplexity.level.toLowerCase();
-    compBadge.className = `status-badge complexity-${compLevel}`;
-    compBadge.textContent = `Complexity: ${scheme.formComplexity.level} (~${scheme.formComplexity.estimatedTimeMinutes} min)`;
-    badges.appendChild(compBadge);
-
-    const incBadge = document.createElement("span");
-    incBadge.className = "meta-badge";
-    incBadge.textContent = `Income Limit: ₹${scheme.eligibility.maxAnnualIncomeInr.toLocaleString("en-IN")}`;
-    badges.appendChild(incBadge);
-
-    const title = document.createElement("h3");
-    title.textContent = scheme.name;
-    const dept = document.createElement("p");
-    dept.className = "muted";
-    dept.style.fontSize = "0.84rem";
-    dept.textContent = scheme.department;
-
-    const overview = document.createElement("p");
-    overview.style.margin = "10px 0 6px";
-    overview.textContent = `${scheme.overview} Benefit: ${scheme.benefitsSummary}`;
-
-    const compReason = document.createElement("p");
-    compReason.className = "muted";
-    compReason.style.fontSize = "0.84rem";
-    compReason.textContent = `Form complexity note: ${scheme.formComplexity.reason}`;
-
-    card.append(badges, title, dept, overview, compReason);
-
-    if (reasons.length > 0) {
-      const rList = document.createElement("div");
-      rList.className = "warnings-list";
-      for (const r of reasons) {
-        const line = document.createElement("div");
-        line.className = "meta-badge";
-        line.style.borderRadius = "8px";
-        line.textContent = r;
-        rList.appendChild(line);
-      }
-      card.appendChild(rList);
-    }
-
-    // Channel Recommendation Box (Online vs Cyber Cafe vs Official Centre)
-    const chBox = document.createElement("div");
-    chBox.className = "channel-box";
-    const chTitle = document.createElement("strong");
-    chTitle.textContent = `Where to Fill: ${
-      channelRec ? channelRec.recommendedPlace : scheme.recommendedChannel.bestOption
-    }`;
-    const chReason = document.createElement("div");
-    chReason.style.fontSize = "0.86rem";
-    chReason.style.marginTop = "4px";
-    chReason.textContent = channelRec
-      ? channelRec.reason
-      : scheme.recommendedChannel.reason;
-    const chTips = document.createElement("div");
-    chTips.className = "muted";
-    chTips.style.fontSize = "0.8rem";
-    chTips.style.marginTop = "6px";
-    chTips.textContent = `Cyber Cafe: ${scheme.recommendedChannel.whenToUseCyberCafe} | Official Centre: ${scheme.recommendedChannel.whenToUseOfficialCentre}`;
-    chBox.append(chTitle, chReason, chTips);
-    card.appendChild(chBox);
-
-    // Interactive Documents Checklist
-    const docSection = document.createElement("div");
-    docSection.className = "sub-section";
-    const docHead = document.createElement("div");
-    docHead.className = "row-between";
-    const docTitle = document.createElement("h3");
-    docTitle.textContent = "Required Documents Checklist";
-    const docs = scheme.requiredDocuments || [];
-    const checkedCount = docs.filter(
-      (d) => Boolean(state.mahadbtChecklistState[d.id])
-    ).length;
-    const progPill = document.createElement("span");
-    progPill.className = "progress-pill";
-    progPill.textContent = `${checkedCount} of ${docs.length} ready`;
-    docHead.append(docTitle, progPill);
-
-    const track = document.createElement("div");
-    track.className = "progress-track";
-    const fill = document.createElement("div");
-    fill.className = "progress-fill";
-    fill.style.width = `${docs.length ? Math.round((checkedCount / docs.length) * 100) : 0}%`;
-    track.appendChild(fill);
-
-    const list = document.createElement("div");
-    list.className = "checklist-items";
-    for (const d of docs) {
-      const rowCard = document.createElement("div");
-      rowCard.className = "check-item";
-      const lbl = document.createElement("label");
-      lbl.className = "check-row";
-      const cb = document.createElement("input");
-      cb.type = "checkbox";
-      cb.checked = Boolean(state.mahadbtChecklistState[d.id]);
-      cb.addEventListener("change", () => {
-        state.mahadbtChecklistState[d.id] = cb.checked;
-        saveMahadbtChecks();
-        renderMahadbtResults(entries);
-      });
-      const txt = document.createElement("div");
-      const nm = document.createElement("div");
-      nm.style.fontWeight = "600";
-      if (cb.checked) nm.classList.add("done-text");
-      nm.textContent = d.name;
-      const wh = document.createElement("div");
-      wh.className = "muted";
-      wh.style.fontSize = "0.8rem";
-      wh.textContent = `Where to get: ${d.whereToGet}`;
-      txt.append(nm, wh);
-      lbl.append(cb, txt);
-      rowCard.appendChild(lbl);
-      list.appendChild(rowCard);
-    }
-
-    docSection.append(docHead, track, list);
-    card.appendChild(docSection);
-
-    // Application Steps
-    const stepsWrap = document.createElement("div");
-    stepsWrap.className = "sub-section";
-    const stepsHeading = document.createElement("h3");
-    stepsHeading.textContent = "Step-by-Step Guide";
-    const ol = document.createElement("ol");
-    ol.className = "scheme-steps";
-    for (const st of scheme.applicationSteps || []) {
-      const li = document.createElement("li");
-      li.textContent = st;
-      ol.appendChild(li);
-    }
-    stepsWrap.append(stepsHeading, ol);
-    card.appendChild(stepsWrap);
-
-    els.mahadbtSchemesList.appendChild(card);
+  if (
+    !state.selectedMahadbtSchemeId ||
+    !entries.some((e) => (e.scheme || e).id === state.selectedMahadbtSchemeId)
+  ) {
+    state.selectedMahadbtSchemeId = (entries[0].scheme || entries[0]).id;
   }
+
+  // 1. Interactive Scheme Picker (select any scheme to view documents & benefits)
+  const pickerCard = document.createElement("div");
+  pickerCard.className = "card";
+  const pickerTitle = document.createElement("h3");
+  pickerTitle.textContent = "1. Select a MahaDBT Scheme to Inspect";
+  pickerTitle.style.marginBottom = "10px";
+  const pickerBar = document.createElement("div");
+  pickerBar.className = "scheme-picker";
+
+  for (const entry of entries) {
+    const sc = entry.scheme || entry;
+    const st = entry.eligibilityStatus || null;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = `scheme-pick-btn ${
+      sc.id === state.selectedMahadbtSchemeId ? "active" : ""
+    }`;
+    const tag =
+      st === "eligible"
+        ? "✅ "
+        : st === "conditionally_eligible"
+          ? "⚠️ "
+          : st === "not_eligible"
+            ? "❌ "
+            : "";
+    btn.textContent = `${tag}${sc.name}`;
+    btn.addEventListener("click", () => {
+      state.selectedMahadbtSchemeId = sc.id;
+      renderMahadbtResults(entries);
+    });
+    pickerBar.appendChild(btn);
+  }
+  pickerCard.append(pickerTitle, pickerBar);
+  els.mahadbtSchemesList.appendChild(pickerCard);
+
+  const selectedEntry =
+    entries.find((e) => (e.scheme || e).id === state.selectedMahadbtSchemeId) ||
+    entries[0];
+
+  const item = selectedEntry;
+  const scheme = item.scheme || item;
+  const status = item.eligibilityStatus || null;
+  const reasons = item.reasons || [];
+  const channelRec = item.channelRecommendation || null;
+
+  const card = document.createElement("article");
+  card.className = `card scheme-card ${status ? `scheme-${status}` : ""}`;
+
+  const badges = document.createElement("div");
+  badges.className = "badges-row";
+
+  if (status) {
+    const sb = document.createElement("span");
+    sb.className = `status-badge ${
+      status === "eligible"
+        ? "status-success"
+        : status === "conditionally_eligible"
+          ? "status-needs_review"
+          : "status-unsupported"
+    }`;
+    sb.textContent = status.replace("_", " ");
+    badges.appendChild(sb);
+  }
+
+  const compBadge = document.createElement("span");
+  const compLevel = scheme.formComplexity.level.toLowerCase();
+  compBadge.className = `status-badge complexity-${compLevel}`;
+  compBadge.textContent = `Complexity: ${scheme.formComplexity.level} (~${scheme.formComplexity.estimatedTimeMinutes} min)`;
+  badges.appendChild(compBadge);
+
+  const incBadge = document.createElement("span");
+  incBadge.className = "meta-badge";
+  incBadge.textContent = `Income Limit: ₹${scheme.eligibility.maxAnnualIncomeInr.toLocaleString("en-IN")}`;
+  badges.appendChild(incBadge);
+
+  const title = document.createElement("h3");
+  title.textContent = scheme.name;
+  const dept = document.createElement("p");
+  dept.className = "muted";
+  dept.style.fontSize = "0.84rem";
+  dept.textContent = scheme.department;
+
+  const overview = document.createElement("p");
+  overview.style.margin = "10px 0 6px";
+  overview.textContent = scheme.overview;
+
+  const compReason = document.createElement("p");
+  compReason.className = "muted";
+  compReason.style.fontSize = "0.84rem";
+  compReason.textContent = `Form complexity note: ${scheme.formComplexity.reason}`;
+
+  card.append(badges, title, dept, overview, compReason);
+
+  if (reasons.length > 0) {
+    const rList = document.createElement("div");
+    rList.className = "warnings-list";
+    for (const r of reasons) {
+      const line = document.createElement("div");
+      line.className = "meta-badge";
+      line.style.borderRadius = "8px";
+      line.textContent = r;
+      rList.appendChild(line);
+    }
+    card.appendChild(rList);
+  }
+
+  // Where-to-Fill Recommendation Box
+  const chBox = document.createElement("div");
+  chBox.className = "channel-box";
+  const chTitle = document.createElement("strong");
+  chTitle.textContent = `Where to Fill: ${
+    channelRec ? channelRec.recommendedPlace : scheme.recommendedChannel.bestOption
+  }`;
+  const chReason = document.createElement("div");
+  chReason.style.fontSize = "0.86rem";
+  chReason.style.marginTop = "4px";
+  chReason.textContent = channelRec
+    ? channelRec.reason
+    : scheme.recommendedChannel.reason;
+  const chTips = document.createElement("div");
+  chTips.className = "muted";
+  chTips.style.fontSize = "0.8rem";
+  chTips.style.marginTop = "6px";
+  chTips.textContent = `Cyber Cafe: ${scheme.recommendedChannel.whenToUseCyberCafe} | Official Centre: ${scheme.recommendedChannel.whenToUseOfficialCentre}`;
+  chBox.append(chTitle, chReason, chTips);
+  card.appendChild(chBox);
+
+  // 2. Required Documents Checklist
+  const docSection = document.createElement("div");
+  docSection.className = "sub-section";
+  const docHead = document.createElement("div");
+  docHead.className = "row-between";
+  const docTitle = document.createElement("h3");
+  docTitle.textContent = "2. Documents Needed & Checklist";
+  const docs = scheme.requiredDocuments || [];
+  const checkedCount = docs.filter(
+    (d) => Boolean(state.mahadbtChecklistState[d.id])
+  ).length;
+  const progPill = document.createElement("span");
+  progPill.className = "progress-pill";
+  progPill.textContent = `${checkedCount} of ${docs.length} ready`;
+  docHead.append(docTitle, progPill);
+
+  const track = document.createElement("div");
+  track.className = "progress-track";
+  const fill = document.createElement("div");
+  fill.className = "progress-fill";
+  fill.style.width = `${docs.length ? Math.round((checkedCount / docs.length) * 100) : 0}%`;
+  track.appendChild(fill);
+
+  const list = document.createElement("div");
+  list.className = "checklist-items";
+  for (const d of docs) {
+    const rowCard = document.createElement("div");
+    rowCard.className = "check-item";
+    const lbl = document.createElement("label");
+    lbl.className = "check-row";
+    const cb = document.createElement("input");
+    cb.type = "checkbox";
+    cb.checked = Boolean(state.mahadbtChecklistState[d.id]);
+    cb.addEventListener("change", () => {
+      state.mahadbtChecklistState[d.id] = cb.checked;
+      saveMahadbtChecks();
+      renderMahadbtResults(entries);
+    });
+    const txt = document.createElement("div");
+    const nm = document.createElement("div");
+    nm.style.fontWeight = "600";
+    if (cb.checked) nm.classList.add("done-text");
+    nm.textContent = d.name;
+    const wh = document.createElement("div");
+    wh.className = "muted";
+    wh.style.fontSize = "0.8rem";
+    wh.textContent = `Where to get: ${d.whereToGet}`;
+    txt.append(nm, wh);
+    lbl.append(cb, txt);
+    rowCard.appendChild(lbl);
+    list.appendChild(rowCard);
+  }
+
+  docSection.append(docHead, track, list);
+  card.appendChild(docSection);
+
+  // 3. Dedicated Scheme Benefits Box (after Required Documents)
+  const benefitsBox = document.createElement("div");
+  benefitsBox.className = "benefits-box";
+  const benTitle = document.createElement("h3");
+  benTitle.textContent = "3. Benefits of This Scheme";
+  const benText = document.createElement("p");
+  benText.style.margin = "0 0 6px";
+  benText.style.fontWeight = "600";
+  benText.textContent = scheme.benefitsSummary;
+  const benNote = document.createElement("p");
+  benNote.style.margin = "0";
+  benNote.style.fontSize = "0.84rem";
+  benNote.textContent = scheme.eligibility.notes;
+  benefitsBox.append(benTitle, benText, benNote);
+  card.appendChild(benefitsBox);
+
+  // 4. Step-by-Step Application Guide
+  const stepsWrap = document.createElement("div");
+  stepsWrap.className = "sub-section";
+  const stepsHeading = document.createElement("h3");
+  stepsHeading.textContent = "4. Step-by-Step Application Guide";
+  const ol = document.createElement("ol");
+  ol.className = "scheme-steps";
+  for (const st of scheme.applicationSteps || []) {
+    const li = document.createElement("li");
+    li.textContent = st;
+    ol.appendChild(li);
+  }
+  stepsWrap.append(stepsHeading, ol);
+  card.appendChild(stepsWrap);
+
+  els.mahadbtSchemesList.appendChild(card);
 }
 
 async function loadMahadbtCatalog() {
@@ -1227,6 +1291,8 @@ els.mahadbtForm.addEventListener("submit", async (e) => {
     if (!res.ok) throw new Error(data.error || "Eligibility check failed");
     state.mahadbtSchemesLoaded = true;
     state.lastMahadbtReport = data.results;
+    state.selectedMahadbtSchemeId =
+      (data.results?.[0]?.scheme || data.results?.[0])?.id || null;
     renderMahadbtResults(state.lastMahadbtReport);
     showToast("Eligibility & channel recommendations updated");
   } catch (err) {

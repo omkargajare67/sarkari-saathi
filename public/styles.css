@@ -1077,6 +1077,47 @@ body {
   font-size: 0.88rem;
 }
 
+.benefits-box {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ecfdf5, #f0fdf4);
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+}
+
+.benefits-box h3 {
+  margin: 0 0 6px;
+  color: #065f46;
+  font-size: 1rem;
+}
+
+.scheme-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.scheme-pick-btn {
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--navy);
+  border-radius: 10px;
+  padding: 8px 12px;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.scheme-pick-btn.active {
+  background: var(--navy);
+  color: #fff;
+  border-color: var(--navy);
+}
+
 .hidden {
   display: none !important;
 }
