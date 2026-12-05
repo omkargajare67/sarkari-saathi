@@ -105,3 +105,14 @@ Access Date for all sources below: **2026-12-05**
    - **URL:** `https://vcourts.gov.in/virtualcourt/`
    - **Access Date:** 2026-12-05
    - **Relevant Verified Information:** Official portal where unpaid traffic challans forwarded to Virtual Courts can be viewed and settled online.
+
+---
+
+## 4. Aaple Sarkar MahaDBT (Maharashtra Scholarship & DBT Schemes)
+
+1. **Aaple Sarkar MahaDBT Official Portal**
+   - **Title:** Aaple Sarkar DBT Portal — Government of Maharashtra
+   - **Issuing Authority:** Government of Maharashtra (Information Technology / Social Justice / Tribal Development / Higher & Technical Education / OBC-VJNT-SBC / Minority Departments)
+   - **URL:** `https://mahadbt.maharashtra.gov.in/`
+   - **Access Date:** 2026-12-05
+   - **Relevant Verified Information:** Official portal listing Post-Matric Scholarships across departments, official helpline (`022-49150800`), general eligibility (Maharashtra domicile, post-matric admission, 75% attendance, Aadhaar-seeded NPCI bank account), category-wise income limits (Rs. 2,50,000 for SC/ST/Minority; up to Rs. 8,00,000 for OBC/VJNT/SBC/EBC), and required documents (Domicile, Income, Caste/Validity/NCL where applicable, Marksheets, Bonafide/Fee Receipt/CAP Allotment). Saved in `knowledge/mahadbt_schemes.json`.

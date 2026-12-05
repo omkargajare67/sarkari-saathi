@@ -71,7 +71,19 @@
       </div>
     </section>
 
+    <div class="container mode-tabs-wrap">
+      <div class="mode-tabs" role="tablist">
+        <button id="tabAnalyzerBtn" class="mode-tab active" type="button" role="tab" aria-selected="true">
+          📄 Document Analyzer
+        </button>
+        <button id="tabMahadbtBtn" class="mode-tab" type="button" role="tab" aria-selected="false">
+          🎓 MahaDBT Schemes &amp; Eligibility
+        </button>
+      </div>
+    </div>
+
     <main class="container main-grid">
+      <div id="analyzerWorkspace" class="analyzer-workspace">
       <section class="card upload-card">
         <div class="upload-header">
           <div>
@@ -275,6 +287,59 @@
           <h3>Verified Official Government Sources</h3>
           <ul id="sourcesList" class="sources-list"></ul>
         </article>
+      </section>
+      </div>
+
+      <section id="mahadbtSection" class="mahadbt-stack hidden">
+        <article class="card">
+          <div class="upload-header">
+            <div>
+              <h2>MahaDBT Scholarship Eligibility &amp; Form Guide</h2>
+              <p class="muted">
+                Check your eligibility across Maharashtra Post-Matric schemes, see form complexity, get personalized advice on whether to apply online, at a Cyber Cafe, or at a Maha-e-Seva Kendra, and track your document checklist.
+              </p>
+            </div>
+            <div class="meta-badge">Official Helpline: 022-49150800</div>
+          </div>
+
+          <form id="mahadbtForm" class="mahadbt-form">
+            <div class="mahadbt-inputs-grid">
+              <div class="field-group">
+                <label for="mahadbtCategory" class="field-label">Category</label>
+                <select id="mahadbtCategory" class="select-input">
+                  <option value="SC">SC (Scheduled Caste / Navbouddha)</option>
+                  <option value="ST">ST (Scheduled Tribe)</option>
+                  <option value="OBC">OBC</option>
+                  <option value="VJNT">VJNT</option>
+                  <option value="SBC">SBC</option>
+                  <option value="Open / EBC">Open / EBC</option>
+                  <option value="Minority">Minority</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="mahadbtIncome" class="field-label">Annual Family Income (₹)</label>
+                <input id="mahadbtIncome" type="number" min="0" step="1000" value="200000" class="text-input" required />
+              </div>
+            </div>
+
+            <div class="mahadbt-checks-grid">
+              <label class="check-pill"><input id="mahadbtDomicile" type="checkbox" checked /> Maharashtra Domicile</label>
+              <label class="check-pill"><input id="mahadbtPostMatric" type="checkbox" checked /> Post-Matric Course</label>
+              <label class="check-pill"><input id="mahadbtAadhaarBank" type="checkbox" checked /> Aadhaar-Seeded Bank A/C</label>
+              <label class="check-pill"><input id="mahadbtDocsReady" type="checkbox" checked /> Certificates Ready</label>
+              <label class="check-pill"><input id="mahadbtTechComfort" type="checkbox" checked /> Can Scan/Upload PDFs (15–256 KB)</label>
+            </div>
+
+            <div class="form-row">
+              <button class="btn btn-primary" type="submit">Check Eligibility &amp; Best Place to Apply</button>
+              <a href="https://mahadbt.maharashtra.gov.in/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" style="text-decoration:none;">
+                Open Official MahaDBT Portal ↗
+              </a>
+            </div>
+          </form>
+        </article>
+
+        <div id="mahadbtSchemesList" class="mahadbt-schemes-grid"></div>
       </section>
     </main>
 

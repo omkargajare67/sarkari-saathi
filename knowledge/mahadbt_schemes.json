@@ -1,0 +1,321 @@
+{
+  "portal_name": "Aaple Sarkar MahaDBT (Maharashtra Direct Benefit Transfer)",
+  "official_portal_url": "https://mahadbt.maharashtra.gov.in/",
+  "official_helpline": "022-49150800",
+  "verified_on": "2026-12-05",
+  "upload_guidelines": {
+    "accepted_formats": ["PDF", "JPEG"],
+    "typical_file_size_range": "15 KB to 256 KB",
+    "note": "Blurry or oversized scans cause applications to be marked 'Sent Back' by institute/department scrutiny."
+  },
+  "schemes": [
+    {
+      "id": "sc_post_matric",
+      "name": "Government of India Post-Matric Scholarship (SC / Navbouddha)",
+      "department": "Social Justice and Special Assistance Department, Govt. of Maharashtra",
+      "portalUrl": "https://mahadbt.maharashtra.gov.in/",
+      "helpline": "022-49150800",
+      "overview": "Financial assistance covering tuition/examination fees and maintenance allowance for Scheduled Caste (SC) and Navbouddha students pursuing post-matriculation courses in Maharashtra.",
+      "benefitsSummary": "Tuition fee, exam fee reimbursement, and monthly maintenance allowance (hosteller/day scholar rates as per Government Resolution).",
+      "eligibility": {
+        "categories": ["SC"],
+        "maxAnnualIncomeInr": 250000,
+        "requiresMaharashtraDomicile": true,
+        "requiresPostMatricCourse": true,
+        "minAttendancePercent": 75,
+        "requiresAadhaarSeededBank": true,
+        "notes": "Students with family income above Rs. 2,50,000 may be eligible for Tuition Fee & Exam Fee Freeship under separate state norms."
+      },
+      "formComplexity": {
+        "level": "Moderate",
+        "score": 3,
+        "estimatedTimeMinutes": 35,
+        "reason": "Requires Aadhaar OTP/biometric profile setup, NPCI bank-seeding check, Caste & Income certificate uploads (15-256 KB), and Caste Validity for professional courses."
+      },
+      "recommendedChannel": {
+        "bestOption": "Self Online (MahaDBT Portal)",
+        "reason": "If you have all certificates scanned (15-256 KB) and Aadhaar-linked mobile OTP, applying directly on mahadbt.maharashtra.gov.in avoids cyber cafe errors.",
+        "whenToUseCyberCafe": "Use a reliable Cyber Cafe or College Scholarship Desk if you are a first-time applicant or need help scanning/compressing PDFs under 256 KB.",
+        "whenToUseOfficialCentre": "Visit a Maha-e-Seva Kendra / Setu Kendra FIRST if you do not yet have a valid Income Certificate, Domicile Certificate, or Caste Certificate."
+      },
+      "requiredDocuments": [
+        { "id": "sc-domicile", "name": "Maharashtra Domicile Certificate", "categorySpecific": false, "whereToGet": "Aaple Sarkar Portal / Tahsildar / Maha-e-Seva Kendra" },
+        { "id": "sc-income", "name": "Family Income Certificate (preceding financial year)", "categorySpecific": false, "whereToGet": "Tahsildar Office / Maha-e-Seva Kendra" },
+        { "id": "sc-caste", "name": "Caste Certificate", "categorySpecific": true, "whereToGet": "Sub-Divisional Officer (SDO) / Maha-e-Seva Kendra" },
+        { "id": "sc-validity", "name": "Caste Validity Certificate (mandatory for professional courses)", "categorySpecific": true, "whereToGet": "BARTI / District Caste Scrutiny Committee" },
+        { "id": "sc-marksheets", "name": "SSC (10th), HSC (12th) & Last Qualifying Exam Marksheets", "categorySpecific": false, "whereToGet": "School / College / DigiLocker" },
+        { "id": "sc-bonafide", "name": "Bonafide Certificate & Fee/Admission Receipt (plus CAP Allotment if applicable)", "categorySpecific": false, "whereToGet": "Current College / Admission Portal" },
+        { "id": "sc-aadhaar-bank", "name": "Aadhaar Card & Aadhaar-Seeded (NPCI mapped) Bank Passbook", "categorySpecific": false, "whereToGet": "Bank Branch (request NPCI Aadhaar seeding)" },
+        { "id": "sc-declaration", "name": "Parent/Guardian Undertaking & Gap/Hostel Certificate (if applicable)", "categorySpecific": false, "whereToGet": "College / Hostel Warden / Notary" }
+      ],
+      "applicationSteps": [
+        "Register/Login on mahadbt.maharashtra.gov.in using Aadhaar authentication (OTP or Biometric).",
+        "Complete your Profile (Personal, Address, Income, Domicile, Caste, Current & Past Qualification).",
+        "Ensure your bank account is NPCI Aadhaar-seeded so DBT disbursement does not fail.",
+        "Upload clear PDF/JPEG scans (15 KB to 256 KB each) and verify every field before submission.",
+        "Submit the application under Social Justice -> Post-Matric Scholarship and track institute scrutiny status."
+      ],
+      "officialSourceUrls": [
+        "https://mahadbt.maharashtra.gov.in/"
+      ],
+      "limitations": [
+        "Exact academic-year opening and closing dates are announced annually via notices on mahadbt.maharashtra.gov.in.",
+        "Exact maintenance allowance INR slabs depend on course group and hosteller status per active GR."
+      ]
+    },
+    {
+      "id": "st_post_matric",
+      "name": "Post Matric Scholarship Scheme (Government of India) — ST",
+      "department": "Tribal Development Department, Govt. of Maharashtra",
+      "portalUrl": "https://mahadbt.maharashtra.gov.in/",
+      "helpline": "022-49150800",
+      "overview": "Central/State post-matric scholarship for Scheduled Tribe (ST) students studying in recognized post-matric institutions in Maharashtra.",
+      "benefitsSummary": "Reimbursement of compulsory tuition/exam fees and maintenance allowance as per Tribal Development Department norms.",
+      "eligibility": {
+        "categories": ["ST"],
+        "maxAnnualIncomeInr": 250000,
+        "requiresMaharashtraDomicile": true,
+        "requiresPostMatricCourse": true,
+        "minAttendancePercent": 75,
+        "requiresAadhaarSeededBank": true,
+        "notes": "ST students with family income above Rs. 2,50,000 may check Tuition Fee & Exam Fee for Tribal Students (Freeship) on MahaDBT."
+      },
+      "formComplexity": {
+        "level": "Moderate",
+        "score": 3,
+        "estimatedTimeMinutes": 35,
+        "reason": "Requires Aadhaar profile verification, ST Caste & Caste Validity (for professional courses), Income Certificate, and institute verification."
+      },
+      "recommendedChannel": {
+        "bestOption": "Self Online (MahaDBT Portal)",
+        "reason": "Direct online submission on mahadbt.maharashtra.gov.in is best once your ST Caste, Income, and Domicile certificates are ready.",
+        "whenToUseCyberCafe": "Use a Cyber Cafe or College Facilitation Desk if you need help scanning documents into 15-256 KB PDFs or have slow internet.",
+        "whenToUseOfficialCentre": "Visit a Maha-e-Seva Kendra / Setu Kendra FIRST if you need to apply for Income, Domicile, or ST Caste certificates."
+      },
+      "requiredDocuments": [
+        { "id": "st-domicile", "name": "Maharashtra Domicile Certificate", "categorySpecific": false, "whereToGet": "Aaple Sarkar Portal / Tahsildar / Maha-e-Seva Kendra" },
+        { "id": "st-income", "name": "Family Income Certificate (preceding financial year)", "categorySpecific": false, "whereToGet": "Tahsildar Office / Maha-e-Seva Kendra" },
+        { "id": "st-caste", "name": "ST Caste Certificate", "categorySpecific": true, "whereToGet": "Sub-Divisional Officer (SDO) / Maha-e-Seva Kendra" },
+        { "id": "st-validity", "name": "Tribe Validity Certificate (for professional/technical courses)", "categorySpecific": true, "whereToGet": "Scheduled Tribe Certificate Scrutiny Committee" },
+        { "id": "st-marksheets", "name": "SSC, HSC & Previous Year Marksheets", "categorySpecific": false, "whereToGet": "School / College / DigiLocker" },
+        { "id": "st-bonafide", "name": "Bonafide Certificate, Fee Receipt & CAP Letter (if applicable)", "categorySpecific": false, "whereToGet": "Current Institution" },
+        { "id": "st-aadhaar-bank", "name": "Aadhaar Card & Aadhaar-Seeded Bank Account Details", "categorySpecific": false, "whereToGet": "Bank Branch (NPCI mapping)" }
+      ],
+      "applicationSteps": [
+        "Complete Aadhaar-based registration on mahadbt.maharashtra.gov.in.",
+        "Fill Personal, Income, Domicile, Caste, and Academic details in your profile.",
+        "Upload clear scanned documents (15-256 KB) and apply under Tribal Development Department.",
+        "Submit a printed copy/receipt to your college scholarship clerk if requested for institute verification."
+      ],
+      "officialSourceUrls": [
+        "https://mahadbt.maharashtra.gov.in/"
+      ],
+      "limitations": [
+        "Academic-year deadlines and freeship income rules must be verified on mahadbt.maharashtra.gov.in."
+      ]
+    },
+    {
+      "id": "obc_post_matric",
+      "name": "Post Matric Scholarship to OBC Students",
+      "department": "OBC, SEBC, VJNT & SBC Welfare Department, Govt. of Maharashtra",
+      "portalUrl": "https://mahadbt.maharashtra.gov.in/",
+      "helpline": "022-49150800",
+      "overview": "Post-matric scholarship and tuition/exam fee reimbursement for Other Backward Class (OBC) students in Maharashtra.",
+      "benefitsSummary": "Tuition/examination fee support and maintenance allowance subject to income and Non-Creamy Layer rules.",
+      "eligibility": {
+        "categories": ["OBC"],
+        "maxAnnualIncomeInr": 800000,
+        "requiresMaharashtraDomicile": true,
+        "requiresPostMatricCourse": true,
+        "minAttendancePercent": 75,
+        "requiresAadhaarSeededBank": true,
+        "notes": "Requires a valid Non-Creamy Layer (NCL) Certificate. Maintenance allowance rates may vary by lower income slabs (e.g., Rs. 1,00,000 / Rs. 2,50,000) per GR."
+      },
+      "formComplexity": {
+        "level": "High",
+        "score": 4,
+        "estimatedTimeMinutes": 45,
+        "reason": "Requires Non-Creamy Layer (NCL) validity checks alongside Caste, Caste Validity (for professional courses), Income, Domicile, and CAP/Bonafide uploads."
+      },
+      "recommendedChannel": {
+        "bestOption": "Official Centre (Maha-e-Seva Kendra / Setu) for Certificates, then Self/Cyber Cafe Online",
+        "reason": "OBC applications commonly get rejected due to expired Non-Creamy Layer (NCL) certificates or blurry scans.",
+        "whenToUseCyberCafe": "Use a Cyber Cafe or College Scholarship Desk if you are applying fresh and need accurate 15-256 KB PDF scanning.",
+        "whenToUseOfficialCentre": "Visit Maha-e-Seva Kendra / Setu Kendra FIRST if your NCL, Income, or Caste certificate is missing or expired."
+      },
+      "requiredDocuments": [
+        { "id": "obc-domicile", "name": "Maharashtra Domicile Certificate", "categorySpecific": false, "whereToGet": "Aaple Sarkar / Maha-e-Seva Kendra" },
+        { "id": "obc-income", "name": "Family Income Certificate (up to Rs. 8,00,000)", "categorySpecific": false, "whereToGet": "Tahsildar / Maha-e-Seva Kendra" },
+        { "id": "obc-caste", "name": "OBC Caste Certificate", "categorySpecific": true, "whereToGet": "SDO / Maha-e-Seva Kendra" },
+        { "id": "obc-ncl", "name": "Valid Non-Creamy Layer (NCL) Certificate", "categorySpecific": true, "whereToGet": "Tahsildar / SDO / Maha-e-Seva Kendra" },
+        { "id": "obc-validity", "name": "Caste Validity Certificate (for professional courses)", "categorySpecific": true, "whereToGet": "District Caste Scrutiny Committee" },
+        { "id": "obc-marksheets", "name": "SSC, HSC & Last Qualifying Exam Marksheets", "categorySpecific": false, "whereToGet": "School / College" },
+        { "id": "obc-bonafide", "name": "Bonafide Certificate, Fee Receipt & CAP Allotment Letter", "categorySpecific": false, "whereToGet": "College / CET Cell" },
+        { "id": "obc-aadhaar-bank", "name": "Aadhaar Card & Aadhaar-Seeded Bank Passbook", "categorySpecific": false, "whereToGet": "Bank Branch" }
+      ],
+      "applicationSteps": [
+        "Verify that your Non-Creamy Layer (NCL) and Income certificates are valid for the current financial/academic year.",
+        "Log in to mahadbt.maharashtra.gov.in via Aadhaar OTP/Biometric.",
+        "Update profile details, upload clear 15-256 KB documents, and select OBC Post-Matric Scholarship.",
+        "Track 'Sent Back' remarks regularly so you can re-upload within the deadline if flagged."
+      ],
+      "officialSourceUrls": [
+        "https://mahadbt.maharashtra.gov.in/"
+      ],
+      "limitations": [
+        "Exact maintenance allowance income slabs and academic-year deadlines must be verified on mahadbt.maharashtra.gov.in."
+      ]
+    },
+    {
+      "id": "vjnt_sbc_post_matric",
+      "name": "Post Matric Scholarship to VJNT / SBC Students",
+      "department": "OBC, SEBC, VJNT & SBC Welfare Department, Govt. of Maharashtra",
+      "portalUrl": "https://mahadbt.maharashtra.gov.in/",
+      "helpline": "022-49150800",
+      "overview": "Post-matric scholarship and tuition/examination fee assistance for Vimukta Jati & Nomadic Tribes (VJNT) and Special Backward Class (SBC) students.",
+      "benefitsSummary": "Tuition/examination fee reimbursement and maintenance allowance as per VJNT & SBC Welfare norms.",
+      "eligibility": {
+        "categories": ["VJNT", "SBC"],
+        "maxAnnualIncomeInr": 800000,
+        "requiresMaharashtraDomicile": true,
+        "requiresPostMatricCourse": true,
+        "minAttendancePercent": 75,
+        "requiresAadhaarSeededBank": true,
+        "notes": "Requires valid Non-Creamy Layer (NCL) Certificate for VJNT/SBC applicants."
+      },
+      "formComplexity": {
+        "level": "High",
+        "score": 4,
+        "estimatedTimeMinutes": 45,
+        "reason": "Requires valid NCL, Caste, Caste Validity (for professional courses), Income, Domicile, and institute verification."
+      },
+      "recommendedChannel": {
+        "bestOption": "Official Centre (Maha-e-Seva Kendra) for Certificates, then Online Submission",
+        "reason": "Missing or expired NCL and Caste Validity certificates are the most common bottlenecks.",
+        "whenToUseCyberCafe": "Use a Cyber Cafe if you need assistance scanning/merging documents within 15-256 KB.",
+        "whenToUseOfficialCentre": "Visit a Maha-e-Seva Kendra / Setu Kendra FIRST if any Tahsildar/SDO certificate needs renewal."
+      },
+      "requiredDocuments": [
+        { "id": "vjnt-domicile", "name": "Maharashtra Domicile Certificate", "categorySpecific": false, "whereToGet": "Aaple Sarkar / Maha-e-Seva Kendra" },
+        { "id": "vjnt-income", "name": "Family Income Certificate (up to Rs. 8,00,000)", "categorySpecific": false, "whereToGet": "Tahsildar / Maha-e-Seva Kendra" },
+        { "id": "vjnt-caste", "name": "VJNT / SBC Caste Certificate", "categorySpecific": true, "whereToGet": "SDO / Maha-e-Seva Kendra" },
+        { "id": "vjnt-ncl", "name": "Valid Non-Creamy Layer (NCL) Certificate", "categorySpecific": true, "whereToGet": "Tahsildar / SDO / Maha-e-Seva Kendra" },
+        { "id": "vjnt-validity", "name": "Caste Validity Certificate (for professional courses)", "categorySpecific": true, "whereToGet": "District Caste Scrutiny Committee" },
+        { "id": "vjnt-marksheets", "name": "SSC, HSC & Previous Year Marksheets", "categorySpecific": false, "whereToGet": "School / College" },
+        { "id": "vjnt-bonafide", "name": "Bonafide Certificate, Fee Receipt & CAP Letter", "categorySpecific": false, "whereToGet": "Current Institution" },
+        { "id": "vjnt-aadhaar-bank", "name": "Aadhaar Card & Aadhaar-Seeded Bank Passbook", "categorySpecific": false, "whereToGet": "Bank Branch" }
+      ],
+      "applicationSteps": [
+        "Check NCL & Income certificate validity dates before starting.",
+        "Log in on mahadbt.maharashtra.gov.in and complete profile verification.",
+        "Apply under OBC, SEBC, VJNT & SBC Welfare Department and monitor institute approval."
+      ],
+      "officialSourceUrls": [
+        "https://mahadbt.maharashtra.gov.in/"
+      ],
+      "limitations": [
+        "Verify exact academic-year deadlines and hostel allowance rules on mahadbt.maharashtra.gov.in."
+      ]
+    },
+    {
+      "id": "ebc_shahu_maharaj",
+      "name": "Rajarshi Chhatrapati Shahu Maharaj Shikshan Shulkh Shishyavrutti Yojna (EBC)",
+      "department": "Directorate of Higher Education / Technical Education, Govt. of Maharashtra",
+      "portalUrl": "https://mahadbt.maharashtra.gov.in/",
+      "helpline": "022-49150800",
+      "overview": "Tuition and examination fee concession scheme for Economically Backward Class (EBC / General / Open) students pursuing higher, technical, or professional courses in Maharashtra.",
+      "benefitsSummary": "Partial/full tuition and examination fee reimbursement (commonly 50% tuition/exam fee concession for eligible CAP-admitted professional/aided courses per GR).",
+      "eligibility": {
+        "categories": ["Open / EBC"],
+        "maxAnnualIncomeInr": 800000,
+        "requiresMaharashtraDomicile": true,
+        "requiresPostMatricCourse": true,
+        "minAttendancePercent": 75,
+        "requiresAadhaarSeededBank": true,
+        "notes": "No Caste or Non-Creamy Layer certificate required. For professional courses, admission through CAP (Centralized Admission Process) is generally required."
+      },
+      "formComplexity": {
+        "level": "Moderate",
+        "score": 2,
+        "estimatedTimeMinutes": 25,
+        "reason": "Simpler than caste-based schemes because Caste Certificate and NCL are not required; focuses on Domicile, Income (<= Rs. 8L), CAP allotment, and Bonafide."
+      },
+      "recommendedChannel": {
+        "bestOption": "Self Online (MahaDBT Portal)",
+        "reason": "With fewer category documents required, most students can complete this form themselves online in 25 minutes.",
+        "whenToUseCyberCafe": "Use a Cyber Cafe only if you need help scanning CAP allotment, marksheets, and income certificate into 15-256 KB files.",
+        "whenToUseOfficialCentre": "Visit a Maha-e-Seva Kendra FIRST only if you do not have a valid Tahsildar Income Certificate or Domicile Certificate."
+      },
+      "requiredDocuments": [
+        { "id": "ebc-domicile", "name": "Maharashtra Domicile Certificate", "categorySpecific": false, "whereToGet": "Aaple Sarkar / Maha-e-Seva Kendra" },
+        { "id": "ebc-income", "name": "Family Income Certificate (up to Rs. 8,00,000)", "categorySpecific": false, "whereToGet": "Tahsildar / Maha-e-Seva Kendra" },
+        { "id": "ebc-marksheets", "name": "SSC, HSC & Previous Year Marksheets", "categorySpecific": false, "whereToGet": "School / College" },
+        { "id": "ebc-cap", "name": "CAP Allotment Letter (for professional/technical courses)", "categorySpecific": false, "whereToGet": "State CET Cell / DTE Portal" },
+        { "id": "ebc-bonafide", "name": "Bonafide Certificate & Current Year Fee Receipt", "categorySpecific": false, "whereToGet": "Current College" },
+        { "id": "ebc-declaration", "name": "Parent Income & Attendance Undertaking / Declaration", "categorySpecific": false, "whereToGet": "College Scholarship Section" },
+        { "id": "ebc-aadhaar-bank", "name": "Aadhaar Card & Aadhaar-Seeded Bank Passbook", "categorySpecific": false, "whereToGet": "Bank Branch" }
+      ],
+      "applicationSteps": [
+        "Log in to mahadbt.maharashtra.gov.in with Aadhaar OTP.",
+        "Fill Personal, Income, Domicile, and Academic details.",
+        "Choose Directorate of Higher Education or Directorate of Technical Education depending on your course.",
+        "Select Rajarshi Chhatrapati Shahu Maharaj Shikshan Shulkh Shishyavrutti Yojna (EBC) and submit."
+      ],
+      "officialSourceUrls": [
+        "https://mahadbt.maharashtra.gov.in/"
+      ],
+      "limitations": [
+        "Eligible course list (aided/unaided/CAP) and exact percentage reimbursement depend on the respective Directorate's active GR."
+      ]
+    },
+    {
+      "id": "minority_post_matric",
+      "name": "Scholarship for Minority Communities Pursuing Higher & Professional Courses",
+      "department": "Minority Development Department, Govt. of Maharashtra",
+      "portalUrl": "https://mahadbt.maharashtra.gov.in/",
+      "helpline": "022-49150800",
+      "overview": "Post-matric scholarship for students from notified minority communities (Muslim, Christian, Sikh, Buddhist, Jain, Zoroastrian/Parsi, Jewish) pursuing higher/technical education.",
+      "benefitsSummary": "Tuition/course fee reimbursement subject to Minority Development Department caps and income limits.",
+      "eligibility": {
+        "categories": ["Minority"],
+        "maxAnnualIncomeInr": 250000,
+        "requiresMaharashtraDomicile": true,
+        "requiresPostMatricCourse": true,
+        "minAttendancePercent": 75,
+        "requiresAadhaarSeededBank": true,
+        "notes": "Verify whether your course falls under Higher/Technical/Medical Minority quota and confirm current-year income cap on mahadbt.maharashtra.gov.in (some minority professional schemes have higher caps per specific GR)."
+      },
+      "formComplexity": {
+        "level": "Moderate",
+        "score": 3,
+        "estimatedTimeMinutes": 30,
+        "reason": "Requires Minority Self-Declaration alongside Income, Domicile, Bonafide, and Aadhaar-seeded bank verification."
+      },
+      "recommendedChannel": {
+        "bestOption": "Self Online (MahaDBT Portal)",
+        "reason": "Straightforward online submission once your Minority Self-Declaration, Income, and Domicile certificates are ready.",
+        "whenToUseCyberCafe": "Use a Cyber Cafe if you need help formatting documents to 15-256 KB PDFs.",
+        "whenToUseOfficialCentre": "Visit a Maha-e-Seva Kendra FIRST if you need a fresh Tahsildar Income or Domicile Certificate."
+      },
+      "requiredDocuments": [
+        { "id": "min-domicile", "name": "Maharashtra Domicile Certificate", "categorySpecific": false, "whereToGet": "Aaple Sarkar / Maha-e-Seva Kendra" },
+        { "id": "min-income", "name": "Family Income Certificate", "categorySpecific": false, "whereToGet": "Tahsildar / Maha-e-Seva Kendra" },
+        { "id": "min-decl", "name": "Minority Community Self-Declaration / Affidavit", "categorySpecific": true, "whereToGet": "Self-Declaration Form / Notary" },
+        { "id": "min-marksheets", "name": "SSC, HSC & Previous Year Marksheets", "categorySpecific": false, "whereToGet": "School / College" },
+        { "id": "min-bonafide", "name": "Bonafide Certificate & Fee Receipt", "categorySpecific": false, "whereToGet": "Current College" },
+        { "id": "min-aadhaar-bank", "name": "Aadhaar Card & Aadhaar-Seeded Bank Passbook", "categorySpecific": false, "whereToGet": "Bank Branch" }
+      ],
+      "applicationSteps": [
+        "Prepare your signed Minority Community Self-Declaration and Income/Domicile certificates.",
+        "Log in on mahadbt.maharashtra.gov.in using Aadhaar authentication.",
+        "Apply under Minority Development Department and confirm verification with your college."
+      ],
+      "officialSourceUrls": [
+        "https://mahadbt.maharashtra.gov.in/"
+      ],
+      "limitations": [
+        "Income ceiling (Rs. 2,50,000 vs Rs. 8,00,000 for specific professional minority schemes) varies by scheme sub-type — verify on mahadbt.maharashtra.gov.in before applying."
+      ]
+    }
+  ]
+}

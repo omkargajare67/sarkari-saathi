@@ -4,6 +4,7 @@ import express from "express";
 import helmet from "helmet";
 import { env } from "./config/env.js";
 import healthRoutes from "./routes/health.routes.js";
+import mahadbtRoutes from "./routes/mahadbt.routes.js";
 import { createDocumentRouter } from "./routes/document.routes.js";
 import {
   errorHandler,
@@ -37,6 +38,7 @@ export function createApp(options = {}) {
   app.use(express.static(path.resolve(process.cwd(), "public")));
 
   app.use("/api", healthRoutes);
+  app.use("/api", mahadbtRoutes);
   app.use("/api", createDocumentRouter(options));
 
   app.use(notFoundHandler);
